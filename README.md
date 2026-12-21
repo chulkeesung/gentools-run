@@ -1,6 +1,6 @@
 # 족보읽기 Reading Jokbo - web version
 
-Open **https://chulkeesung.github.io/reading-jokbo/** to use the app in a web browser. It works offline after the
+Open **https://chulkeesung.github.io/gentools-run/** to use the app in a web browser. It works offline after the
 first visit. On an iPhone, open it in Safari and tap **Share ▸ Add to Home Screen**.
 
 This repository holds only the built web page. For the Android and computer versions, and the install steps
