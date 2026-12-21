@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>장기 (Janggi) - Korean Chess</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'NanumGothic', sans-serif;
+  background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+  color: #eee; min-height: 100vh;
+  display: flex; flex-direction: column; align-items: center; padding: 15px;
+}
+h1 { font-size: 2.2em; margin-bottom: 8px; color: #ffd700; text-shadow: 0 0 15px rgba(255,215,0,0.6); }
+/* how to say the title, for those who don't read Korean; none in Korean */
+#title-note { font-size: 0.75em; color: #aaa; font-style: italic; margin: -6px 0 8px; }
+#title-note:empty { display: none; }
+#controls { display: flex; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; justify-content: center; }
+.ctrl-group { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,215,0,0.2); border-radius: 8px; padding: 8px 12px; }
+.ctrl-group label { display: block; font-size: 0.72em; color: #aaa; margin-bottom: 4px; }
+select, button {
+  background: #0f3460; color: #eee; border: 1px solid rgba(255,215,0,0.4);
+  border-radius: 5px; padding: 4px 10px; cursor: pointer; font-size: 0.85em; font-family: inherit;
+}
+button.primary { background: #e94560; border-color: #e94560; }
+button.primary:hover { background: #c73652; }
+button.warn { background: #b8860b; border-color: #ffd700; }
+button.warn:hover { background: #daa520; }
+button:disabled:hover { background: #0f3460; border-color: rgba(255,215,0,0.4); }
+button:disabled { opacity: 0.35; cursor: not-allowed; background: #0f3460; }
+
+/* Overlays */
+.overlay { display: none; position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.85); z-index: 100; justify-content: center; align-items: center; }
+.overlay.show { display: flex; }
+.modal-box { background: #16213e; border: 2px solid #ffd700; border-radius: 12px; padding: 25px 30px; width: 92%; }
+.modal-box h2 { color: #ffd700; margin-bottom: 5px; font-size: 1.15em; }
+.modal-box p { color: #aaa; font-size: 0.8em; margin-bottom: 15px; }
+
+/* Name inputs */
+.name-field { flex: 1; }
+.name-field label { display: block; font-size: 0.75em; color: #aaa; margin-bottom: 4px; }
+.name-field input { width: 100%; padding: 6px 10px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,215,0,0.3); border-radius: 5px; color: #eee; font-size: 0.9em; font-family: inherit; }
+.name-field input:focus { outline: none; border-color: #ffd700; }
+.name-field input[readonly] { opacity: 0.5; cursor: not-allowed; }
+/* Players card: one row per side, the name and the arrangement side by side */
+#players-group { min-width: 300px; }
+.side-row { border-left: 3px solid; padding-left: 8px; }
+.side-row + .side-row { margin-top: 8px; }
+.cho-side { border-color: #1e90ff; }
+.han-side { border-color: #dc143c; }
+.side-inputs { display: flex; gap: 6px; }
+.side-inputs input { flex: 1; min-width: 140px; }
+.side-inputs::after { content: ''; flex: 1; }   /* takes half the free width: a name needs no more than the other half */
+#players-group .side-inputs select { flex: none; width: auto; }
+.ctrl-note { font-size: 0.68em; color: #888; margin-top: 4px; }
+select:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.modal-actions { display: flex; gap: 10px; margin-top: 15px; }
+.modal-actions button { flex: 1; padding: 8px; font-size: 0.9em; }
+
+/* Game Over */
+#gameover-box { max-width: 480px; text-align: center; }
+#go-title { font-size: 2em; font-weight: bold; margin-bottom: 5px; text-shadow: 0 0 20px currentColor; }
+#go-subtitle { color: #aaa; font-size: 0.82em; margin-bottom: 18px; }
+.go-scores { display: flex; gap: 12px; margin-bottom: 16px; }
+.go-card { flex: 1; border-radius: 8px; padding: 12px 8px; }
+.go-card.winner { border: 2px solid #ffd700; }
+.go-card.loser { opacity: 0.55; border: 1px solid rgba(255,255,255,0.1); }
+.go-card.cho-card { background: rgba(30,144,255,0.15); }
+.go-card.han-card { background: rgba(220,20,60,0.15); }
+.go-name { font-size: 0.85em; font-weight: bold; margin-bottom: 2px; }
+.go-side { font-size: 0.72em; color: #aaa; margin-bottom: 6px; }
+.go-pts { font-size: 2em; font-weight: bold; }
+.go-cap { font-size: 0.7em; color: #bbb; margin-top: 5px; word-break: break-all; min-height: 15px; }
+
+/* History */
+#history-box { max-width: 580px; max-height: 80vh; display: flex; flex-direction: column; }
+#hist-list { overflow-y: auto; flex: 1; font-size: 0.78em; }
+.hist-entry { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 6px; padding: 8px 12px; margin-bottom: 7px; }
+.he-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+.he-winner { font-weight: bold; }
+.he-date { color: #777; font-size: 0.85em; }
+.he-scores { display: flex; gap: 12px; color: #bbb; flex-wrap: wrap; }
+.he-reason { color: #555; font-size: 0.82em; margin-top: 3px; }
+.hist-empty { color: #555; text-align: center; padding: 30px; }
+
+/* Game area */
+/* Board and status line form one column, so the status sits right under the board (before Turn / Score on a phone) */
+#board-col { display: flex; flex-direction: column; gap: 8px; width: 564px; max-width: 100%; }
+#board-col #status-bar { margin-top: 0; max-width: none; }
+#hint-msg:empty { display: none; }
+#board[hidden], #side-panel[hidden], #skill-group[hidden] { display: none; }
+/* During a game the settings fold into one bar: Settings, Undo, Give up */
+#settings-btn, #resign-btn { display: none; }
+#controls.playing #settings-btn { display: inline-block; margin-right: 5px; }
+#controls.playing #resign-btn { display: inline-block; margin-left: 5px; }
+#controls.playing:not(.show-settings) .ctrl-group:not(#actions-group),
+#controls.playing:not(.show-settings) #new-game-btn,
+#controls.playing:not(.show-settings) #actions-group > label { display: none; }
+/* Actions only as tall as its content */
+/* With the settings showing, each action button gets its own line, as wide as the card */
+#controls:not(.playing) #actions-group button:not(#settings-btn):not(#resign-btn),
+#controls.playing.show-settings #actions-group button { display: block; width: 100%; margin: 6px 0 0 !important; }
+/* With the settings open during a game, Hide Settings goes last, below History */
+#controls.playing.show-settings #actions-group { display: flex; flex-direction: column; }
+#controls.playing.show-settings #settings-btn { order: 1; }
+.ctrl-stack { display: flex; flex-direction: column; gap: 10px; align-items: stretch; flex: 0 0 200px; }
+.ctrl-stack > .ctrl-group { flex: none; }
+#controls.playing:not(.show-settings) .ctrl-stack { flex: 1 1 100%; max-width: 790px; }
+#controls.playing #actions-group { text-align: center; }
+#game-area { display: flex; gap: 15px; align-items: flex-start; flex-wrap: wrap; justify-content: center; }
+/* Check alert (장군): a word rising over the board's center, or the board's border blinking three times */
+#board-wrap { position: relative; line-height: 0; }
+#check-banner { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); pointer-events: none; opacity: 0;
+  font-size: clamp(44px, 13vw, 88px); font-weight: bold; line-height: 1; white-space: nowrap; color: #ffd700;
+  text-shadow: 0 0 6px #000, 0 0 18px rgba(255,40,40,0.9), 3px 3px 0 #8b0000; }
+#check-banner.show { animation: janggun-float 1.8s ease-out; }
+@keyframes janggun-float {
+  0% { opacity: 0; transform: translate(-50%,-20%) scale(0.5); }
+  15% { opacity: 1; transform: translate(-50%,-50%) scale(1.15); }
+  30% { transform: translate(-50%,-50%) scale(1); }
+  75% { opacity: 1; transform: translate(-50%,-70%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%,-95%) scale(1); }
+}
+canvas.check-flash { outline: 6px solid rgba(255,48,48,0); outline-offset: 2px; animation: check-flash 0.5s ease-in-out 3; }
+@keyframes check-flash {
+  50% { border-color: #ff3030; outline-color: #ff3030; box-shadow: 0 0 24px 12px rgba(255,40,40,0.9); }
+}
+canvas { border: 2px solid rgba(255,215,0,0.5); border-radius: 6px; cursor: pointer; box-shadow: 0 0 25px rgba(255,215,0,0.2); max-width: 100%; }
+#side-panel { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,215,0,0.2); border-radius: 8px; padding: 12px; width: 220px; }
+.panel-section { margin-bottom: 14px; }
+.panel-section h3 { font-size: 0.72em; color: #aaa; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 4px; }
+.turn-disp { text-align: center; padding: 6px 10px; border-radius: 5px; font-size: 0.82em; margin-bottom: 10px; font-weight: bold; }
+.turn-cho { background: rgba(30,144,255,0.25); border: 1px solid rgba(30,144,255,0.4); color: #7ec8e3; }
+.turn-han { background: rgba(220,20,60,0.25); border: 1px solid rgba(220,20,60,0.4); color: #ffb3b3; }
+.turn-over { background: rgba(255,215,0,0.15); border: 1px solid rgba(255,215,0,0.3); color: #ffd700; }
+.score-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 8px; border-radius: 5px; margin-bottom: 5px; }
+.cho-row { background: rgba(30,144,255,0.15); border-left: 3px solid #1e90ff; }
+.han-row { background: rgba(220,20,60,0.15); border-left: 3px solid #dc143c; }
+.score-val { font-size: 1.3em; font-weight: bold; }
+.clock-val { font-family: monospace; font-size: 1.15em; font-weight: bold; color: #eee; }
+/* The AI level's and the clock's explanations show only while the pointer is on their box, or its list is in use. */
+#skill-group, #clock-group { position: relative; }
+#skill-note, #clock-note { display: none; position: absolute; top: 100%; width: max(100%, 220px); box-sizing: border-box; margin-top: 4px; z-index: 20;
+  padding: 6px 8px; background: #1e2440; border: 1px solid rgba(255,215,0,0.3); border-radius: 6px; color: #ccc; }
+#skill-note { left: 0; }
+#clock-note { right: 0; }   /* the clock's box can be at the screen's right edge: open towards the left */
+#skill-group:hover #skill-note, #skill-group:focus-within #skill-note,
+#clock-group:hover #clock-note, #clock-group:focus-within #clock-note { display: block; }
+.clock-run { outline: 2px solid #ffd700; }
+.clock-byo .clock-val { color: #ff6b6b; }
+.cho-row .score-val { color: #7ec8e3; }
+.han-row .score-val { color: #ffb3b3; }
+#cap-cho, #cap-han { font-size: 0.73em; color: #bbb; margin: 3px 0; word-break: break-all; min-height: 18px; }
+#move-hist { max-height: 155px; overflow-y: auto; font-size: 0.7em; color: #999; }
+#move-hist div { padding: 2px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+#move-hist div:first-child { color: #ddd; }
+/* During a game History sits under Move History instead of in the actions bar */
+#panel-history-btn { display: block; width: 100%; margin-top: 8px; }
+#panel-history-btn[hidden], #controls.playing #history-btn { display: none !important; }
+/* Undo counter badge */
+#undo-badge { display: inline-block; background: rgba(255,215,0,0.25); border-radius: 3px; padding: 1px 5px; font-size: 0.85em; margin-left: 3px; font-weight: bold; color: #ffd700; }
+#rules-tog { font-size: 0.72em; color: #7ec8e3; cursor: pointer; text-decoration: underline; text-align: center; margin-top: 5px; }
+#rules-panel { display: none; background: rgba(0,0,0,0.6); border: 1px solid rgba(255,215,0,0.2); border-radius: 6px; padding: 10px; font-size: 0.7em; color: #ccc; margin-top: 8px; max-height: 200px; overflow-y: auto; }
+#rules-panel.show { display: block; }
+#rules-panel table { width: 100%; border-collapse: collapse; }
+#rules-panel td { padding: 2px 5px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+#rules-panel td:first-child { color: #ffd700; width: 32px; }
+#status-bar { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,215,0,0.2); border-radius: 8px; padding: 8px 15px; margin-top: 10px; width: 100%; max-width: 790px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: center; }
+#status-msg { color: #ffd700; font-size: 0.9em; flex: 1; text-align: center; min-width: 200px; }
+#hint-msg { color: #ff8c8c; font-size: 0.82em; text-align: center; min-width: 200px; flex: 1; }
+
+/* ── Layout for the GenealogyTool app (Mac browser + iPhone); game logic unchanged ── */
+canvas { height: auto; touch-action: manipulation; }
+.overlay { overflow-y: auto; }
+.overlay.show { align-items: flex-start; padding: 16px 0; }
+.modal-box { margin: auto; }
+@media (max-width: 820px) {
+  body { padding: 10px 8px; }
+  h1 { font-size: 1.5em; margin-bottom: 2px; }
+  #controls { gap: 6px; margin-bottom: 8px; }
+  #game-area { width: 100%; gap: 10px; }
+  /* side panel moves under the board, as wide as the board */
+  #side-panel { width: 100%; max-width: 560px; }
+  #board-col { width: 100%; max-width: 564px; }
+  #move-hist { max-height: 110px; }
+  /* the settings as on a phone: two even columns, as wide as the board, in a narrowed desktop window too */
+  #controls, #status-bar { width: 100%; max-width: 564px; }
+  .ctrl-group { flex: 1 1 calc(50% - 6px); padding: 6px 8px; }
+  .ctrl-stack { flex: 1 1 100%; gap: 6px; }
+  .ctrl-stack > .ctrl-group { flex: none; }
+  .ctrl-group select { width: 100%; }
+  .side-inputs input { min-width: 0; }
+  .side-inputs::after { display: none; }
+  /* while the settings show: Board Arrangement beside Game Mode, then AI Level beside Clock */
+  #controls:not(.playing), #controls.show-settings { display: grid; grid-template-columns: 1fr 1fr;
+    grid-template-areas: "view mode" "skill clock" "players players" "stack stack"; }
+  /* Player vs Player has no AI Level: Clock takes its place on the left */
+  #controls:has(#skill-group[hidden]):not(.playing), #controls.show-settings:has(#skill-group[hidden]) {
+    grid-template-areas: "view mode" "clock ." "players players" "stack stack"; }
+  #controls:has(#skill-group[hidden]) #clock-note { left: 0; right: auto; }   /* on the left: open towards the right */
+  #view-group { grid-area: view; } #mode-group { grid-area: mode; } #skill-group { grid-area: skill; }
+  #clock-group { grid-area: clock; } #players-group { grid-area: players; min-width: 0; } .ctrl-stack { grid-area: stack; }
+}
+@media (max-width: 480px) {
+  #controls.playing:not(.show-settings) #actions-group button { padding: 4px 7px; margin-left: 2px !important; margin-right: 2px !important; }
+  .modal-box { padding: 18px 16px; }
+  #status-msg, #hint-msg { min-width: 0; }
+}
+</style>
+</head>
+<body>
+<h1 data-i18n="title"></h1>
+<div id="title-note" data-i18n="titleNote"></div>
+
+<!-- Game Over overlay -->
+<div id="gameover-overlay" class="overlay">
+  <div id="gameover-box" class="modal-box">
+    <div id="go-title">🏆</div>
+    <div id="go-subtitle"></div>
+    <div class="go-scores">
+      <div class="go-card cho-card" id="go-cho"><div class="go-name" id="go-cho-name">Cho</div><div class="go-side" id="go-side-cho"></div><div class="go-pts" id="go-cho-pts" style="color:#7ec8e3">0</div><div class="go-cap" id="go-cho-cap"></div></div>
+      <div class="go-card han-card" id="go-han"><div class="go-name" id="go-han-name">Han</div><div class="go-side" id="go-side-han"></div><div class="go-pts" id="go-han-pts" style="color:#ffb3b3">0</div><div class="go-cap" id="go-han-cap"></div></div>
+    </div>
+    <div class="modal-actions">
+      <button onclick="closeOverlay('gameover-overlay')" data-i18n="close"></button>
+      <button onclick="closeOverlay('gameover-overlay');showHistory()" data-i18n="history"></button>
+      <button onclick="closeOverlay('gameover-overlay');startGame()" data-i18n="newGameAgain"></button>
+    </div>
+  </div>
+</div>
+
+<!-- History overlay -->
+<div id="history-overlay" class="overlay">
+  <div id="history-box" class="modal-box">
+    <h2 data-i18n="histTitle"></h2>
+    <p data-i18n="histSub"></p>
+    <div id="hist-list"></div>
+    <div class="modal-actions">
+      <button class="warn" onclick="clearHistory()" data-i18n="clearAll"></button>
+      <button style="flex:1" onclick="closeOverlay('history-overlay')" data-i18n="close"></button>
+    </div>
+  </div>
+</div>
+
+<div id="controls">
+  <div class="ctrl-group" id="view-group">
+    <label data-i18n="board"></label>
+    <select id="top-sel" onchange="onBoardChange()">
+      <option value="cho" data-i18n="boardCho"></option>
+      <option value="han" data-i18n="boardHan"></option>
+    </select>
+    <label style="margin-top:6px" data-i18n="checkAlert"></label>
+    <select id="alert-sel" onchange="onAlertChange()">
+      <option value="flash" data-i18n="alertFlash"></option>
+      <option value="beep" data-i18n="alertBeep"></option>
+      <option value="text" data-i18n="alertText"></option>
+    </select>
+  </div>
+  <div class="ctrl-group" id="mode-group">
+    <label data-i18n="gameMode"></label>
+    <select id="mode-sel" onchange="onModeChange()">
+      <option value="pvc" data-i18n="pvc"></option>
+      <option value="pvp" data-i18n="pvp"></option>
+    </select>
+    <label style="margin-top:6px" data-i18n="playAs"></label>
+    <select id="side-sel" onchange="onModeChange()">
+      <option value="han" id="side-opt-han"></option>
+      <option value="cho" id="side-opt-cho"></option>
+    </select>
+    <div class="ctrl-note" id="side-note"></div>
+  </div>
+  <div class="ctrl-group" id="skill-group">
+    <label data-i18n="aiLevel"></label>
+    <select id="skill-sel" onchange="onSkillChange()">
+      <option value="0" data-i18n="level0"></option>
+      <option value="1" data-i18n="level1"></option>
+      <option value="2" data-i18n="level2"></option>
+      <option value="3" data-i18n="level3"></option>
+      <option value="4" data-i18n="level4"></option>
+      <option value="5" data-i18n="level5"></option>
+      <option value="6" data-i18n="level6"></option>
+      <option value="7" data-i18n="level7" selected></option>
+    </select>
+    <div class="ctrl-note" id="skill-note"></div>
+  </div>
+  <div class="ctrl-group" id="clock-group">
+    <label data-i18n="clock"></label>
+    <select id="clock-sel" onchange="showClockNote()">
+      <option value="" data-i18n="clockOff" selected></option>
+      <option value="1,3,20"></option>
+      <option value="5,3,30"></option>
+      <option value="10,3,30"></option>
+      <option value="20,3,60"></option>
+      <option value="30,3,60"></option>
+    </select>
+    <div class="ctrl-note" id="clock-note"></div>
+  </div>
+  <div class="ctrl-group name-field" id="players-group">
+    <div class="side-row cho-side">
+      <label id="card-cho"></label>
+      <div class="side-inputs">
+        <input type="text" id="name-cho" data-i18n-ph="playerName" maxlength="20" oninput="rememberName('cho',this)">
+        <select id="arr-cho" data-i18n-title="arrTitle">
+        <option value="ms-sm">馬象·象馬</option>
+        <option value="sm-ms">象馬·馬象</option>
+        <option value="ms-ms">馬象·馬象</option>
+        <option value="sm-sm">象馬·象馬</option>
+        </select>
+      </div>
+    </div>
+    <div class="side-row han-side">
+      <label id="card-han"></label>
+      <div class="side-inputs">
+        <input type="text" id="name-han" data-i18n-ph="playerName" maxlength="20" oninput="rememberName('han',this)">
+        <select id="arr-han" data-i18n-title="arrTitle">
+        <option value="ms-sm">馬象·象馬</option>
+        <option value="sm-ms">象馬·馬象</option>
+        <option value="ms-ms">馬象·馬象</option>
+        <option value="sm-sm">象馬·象馬</option>
+        </select>
+      </div>
+    </div>
+  </div>
+  <div class="ctrl-stack">
+  <div class="ctrl-group" id="actions-group">
+    <label data-i18n="actions"></label>
+    <button id="settings-btn" onclick="toggleSettings()"></button>
+    <button id="new-game-btn" onclick="newGame()" data-i18n="newGame"></button>
+    <button id="undo-btn" onclick="undoMove()" style="margin-left:5px"><span data-i18n="undo"></span> <span id="undo-badge">3</span></button>
+    <button class="warn" id="resign-btn" onclick="resign()" data-i18n="resign"></button>
+    <button id="history-btn" onclick="showHistory()" style="margin-left:5px" data-i18n="history"></button>
+  </div>
+  </div>
+</div>
+
+<div id="game-area">
+  <div id="board-col">
+    <div id="board-wrap">
+    <canvas id="board" width="560" height="620" hidden></canvas>
+    <div id="check-banner"></div>
+    </div>
+    <div id="status-bar">
+      <div id="status-msg"></div>
+      <div id="hint-msg"></div>
+    </div>
+  </div>
+  <div id="side-panel" hidden>
+    <div class="panel-section">
+      <h3 data-i18n="turn"></h3>
+      <div class="turn-disp turn-cho" id="turn-disp"></div>
+    </div>
+    <div class="panel-section" id="clock-section" hidden>
+      <h3 data-i18n="clock"></h3>
+      <div class="score-row cho-row" id="clock-cho"><span id="clk-lbl-cho" style="font-size:.85em"></span><span class="clock-val" id="clk-cho"></span></div>
+      <div class="score-row han-row" id="clock-han"><span id="clk-lbl-han" style="font-size:.85em"></span><span class="clock-val" id="clk-han"></span></div>
+    </div>
+    <div class="panel-section">
+      <h3 data-i18n="score"></h3>
+      <div class="score-row cho-row"><span id="lbl-cho" style="font-size:.85em"></span><span class="score-val" id="cho-score">0</span></div>
+      <div class="score-row han-row"><span id="lbl-han" style="font-size:.85em"></span><span class="score-val" id="han-score">0</span></div>
+    </div>
+    <div class="panel-section">
+      <h3 data-i18n="captured"></h3>
+      <div id="cap-cho"></div>
+      <div id="cap-han"></div>
+    </div>
+    <div class="panel-section">
+      <h3 data-i18n="moveHistory"></h3>
+      <div id="move-hist"></div>
+      <button id="panel-history-btn" onclick="showHistory()" data-i18n="history"></button>
+    </div>
+    <div id="rules-tog" onclick="toggleRules()"></div>
+    <div id="rules-panel">
+      <table>
+        <tr><td>車</td><td data-i18n="rCha"></td></tr>
+        <tr><td>包/砲</td><td data-i18n="rPo"></td></tr>
+        <tr><td>馬</td><td data-i18n="rMa"></td></tr>
+        <tr><td>象</td><td data-i18n="rSang"></td></tr>
+        <tr><td>士</td><td data-i18n="rSa"></td></tr>
+        <tr><td>將</td><td data-i18n="rJang"></td></tr>
+        <tr><td>卒/兵</td><td data-i18n="rSol"></td></tr>
+        <tr><td colspan="2" style="color:#ffd700;padding-top:5px" data-i18n="rUndo"></td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+
+<!-- The rules and the computer player. Levels 5–7 also run this script in a Web Worker, so it uses
+     nothing from the page. -->
+<script id="engine">
+'use strict';
+// ── Constants ──────────────────────────────────────────────
+const CHO='cho', HAN='han';
+const JANG='jang',SA='sa',SANG='sang',MA='ma',CHA='cha',PO='po',SOL='sol';
+const PVAL={cha:13,po:7,ma:5,sang:3,sa:3,sol:2,jang:0};
+const DIAG_LINES=[
+  [{r:0,c:3},{r:1,c:4},{r:2,c:5}],
+  [{r:0,c:5},{r:1,c:4},{r:2,c:3}],
+  [{r:7,c:3},{r:8,c:4},{r:9,c:5}],
+  [{r:7,c:5},{r:8,c:4},{r:9,c:3}],
+];
+
+// ── Board helpers ──────────────────────────────────────────
+function inB(r,c){return r>=0&&r<=9&&c>=0&&c<=8;}
+function inPal(r,c,s){return s===CHO?(r>=0&&r<=2&&c>=3&&c<=5):(r>=7&&r<=9&&c>=3&&c<=5);}
+function inAnyPal(r,c){return(r>=0&&r<=2&&c>=3&&c<=5)||(r>=7&&r<=9&&c>=3&&c<=5);}
+function opp(s){return s===CHO?HAN:CHO;}
+function clone(b){return b.map(r=>r.map(c=>c?{...c}:null));}
+function findKing(b,s){for(let r=0;r<10;r++)for(let c=0;c<9;c++)if(b[r][c]?.type===JANG&&b[r][c]?.side===s)return{r,c};return null;}
+
+// ── Move generation ────────────────────────────────────────
+function diagSlide(b,r,c,s,isPo,mv){
+  for(const ln of DIAG_LINES){
+    const i=ln.findIndex(p=>p.r===r&&p.c===c);if(i===-1)continue;
+    for(const d of[-1,1]){
+      let sc=false,j=i+d;
+      while(j>=0&&j<ln.length){
+        const{r:nr,c:nc}=ln[j],cell=b[nr][nc];
+        if(!isPo){if(cell){if(cell.side!==s)mv.push([nr,nc]);break;}mv.push([nr,nc]);}
+        else{if(!sc){if(cell){if(cell.type===PO)break;sc=true;}}else{if(cell){if(cell.side!==s&&cell.type!==PO)mv.push([nr,nc]);break;}mv.push([nr,nc]);}}
+        j+=d;
+      }
+    }
+  }
+}
+function jangSa(b,r,c,s,mv){
+  for(const[dr,dc]of[[-1,0],[1,0],[0,-1],[0,1]]){const nr=r+dr,nc=c+dc;if(inB(nr,nc)&&inPal(nr,nc,s)&&b[nr][nc]?.side!==s)mv.push([nr,nc]);}
+  for(const ln of DIAG_LINES){
+    if(!ln.every(p=>inPal(p.r,p.c,s)))continue;
+    const i=ln.findIndex(p=>p.r===r&&p.c===c);if(i===-1)continue;
+    for(const di of[-1,1]){const ni=i+di;if(ni>=0&&ni<ln.length){const{r:nr,c:nc}=ln[ni];if(b[nr][nc]?.side!==s)mv.push([nr,nc]);}}
+  }
+}
+function cha(b,r,c,s,mv){
+  for(const[dr,dc]of[[-1,0],[1,0],[0,-1],[0,1]]){let nr=r+dr,nc=c+dc;while(inB(nr,nc)){if(b[nr][nc]){if(b[nr][nc].side!==s)mv.push([nr,nc]);break;}mv.push([nr,nc]);nr+=dr;nc+=dc;}}
+  if(inAnyPal(r,c))diagSlide(b,r,c,s,false,mv);
+}
+function po(b,r,c,s,mv){
+  for(const[dr,dc]of[[-1,0],[1,0],[0,-1],[0,1]]){let nr=r+dr,nc=c+dc,sc=false;while(inB(nr,nc)){const cell=b[nr][nc];if(!sc){if(cell){if(cell.type===PO)break;sc=true;}}else{if(cell){if(cell.side!==s&&cell.type!==PO)mv.push([nr,nc]);break;}mv.push([nr,nc]);}nr+=dr;nc+=dc;}}
+  if(inAnyPal(r,c))diagSlide(b,r,c,s,true,mv);
+}
+const MA_D=[{dr:-2,dc:-1,br:-1,bc:0},{dr:-2,dc:1,br:-1,bc:0},{dr:2,dc:-1,br:1,bc:0},{dr:2,dc:1,br:1,bc:0},{dr:-1,dc:-2,br:0,bc:-1},{dr:1,dc:-2,br:0,bc:-1},{dr:-1,dc:2,br:0,bc:1},{dr:1,dc:2,br:0,bc:1}];
+function ma(b,r,c,s,mv){for(const{dr,dc,br,bc}of MA_D){const bR=r+br,bC=c+bc;if(!inB(bR,bC)||b[bR][bC])continue;const nr=r+dr,nc=c+dc;if(inB(nr,nc)&&b[nr][nc]?.side!==s)mv.push([nr,nc]);}}
+const SG_D=[{dr:-3,dc:-2,bl:[{dr:-1,dc:0},{dr:-2,dc:-1}]},{dr:-3,dc:2,bl:[{dr:-1,dc:0},{dr:-2,dc:1}]},{dr:3,dc:-2,bl:[{dr:1,dc:0},{dr:2,dc:-1}]},{dr:3,dc:2,bl:[{dr:1,dc:0},{dr:2,dc:1}]},{dr:-2,dc:-3,bl:[{dr:0,dc:-1},{dr:-1,dc:-2}]},{dr:2,dc:-3,bl:[{dr:0,dc:-1},{dr:1,dc:-2}]},{dr:-2,dc:3,bl:[{dr:0,dc:1},{dr:-1,dc:2}]},{dr:2,dc:3,bl:[{dr:0,dc:1},{dr:1,dc:2}]}];
+function sang(b,r,c,s,mv){for(const{dr,dc,bl}of SG_D){let ok=true;for(const{dr:br,dc:bc}of bl){const bR=r+br,bC=c+bc;if(!inB(bR,bC)||b[bR][bC]){ok=false;break;}}if(ok){const nr=r+dr,nc=c+dc;if(inB(nr,nc)&&b[nr][nc]?.side!==s)mv.push([nr,nc]);}}}
+function sol(b,r,c,s,mv){
+  const fw=s===CHO?1:-1;
+  if(inB(r+fw,c)&&b[r+fw][c]?.side!==s)mv.push([r+fw,c]);
+  for(const dc of[-1,1])if(inB(r,c+dc)&&b[r][c+dc]?.side!==s)mv.push([r,c+dc]);
+  const ep=opp(s);
+  if(inPal(r,c,ep)){
+    for(const ln of DIAG_LINES){
+      if(!ln.every(p=>inPal(p.r,p.c,ep)))continue;
+      const i=ln.findIndex(p=>p.r===r&&p.c===c);if(i===-1)continue;
+      const ni=fw>0?i+1:i-1;
+      if(ni>=0&&ni<ln.length){const{r:nr,c:nc}=ln[ni];if(b[nr][nc]?.side!==s)mv.push([nr,nc]);}
+    }
+  }
+}
+function pseudoMoves(b,r,c){
+  const p=b[r][c];if(!p)return[];const mv=[];
+  if(p.type===JANG||p.type===SA)jangSa(b,r,c,p.side,mv);
+  else if(p.type===CHA)cha(b,r,c,p.side,mv);
+  else if(p.type===PO)po(b,r,c,p.side,mv);
+  else if(p.type===MA)ma(b,r,c,p.side,mv);
+  else if(p.type===SANG)sang(b,r,c,p.side,mv);
+  else if(p.type===SOL)sol(b,r,c,p.side,mv);
+  return mv;
+}
+
+// ── Legal / check ──────────────────────────────────────────
+function bikjang(b){
+  const ck=findKing(b,CHO),hk=findKing(b,HAN);
+  if(!ck||!hk||ck.c!==hk.c)return false;
+  for(let r=Math.min(ck.r,hk.r)+1;r<Math.max(ck.r,hk.r);r++)if(b[r][ck.c])return false;
+  return true;
+}
+function attacked(b,atkSide,tr,tc){
+  for(let r=0;r<10;r++)for(let c=0;c<9;c++){
+    if(b[r][c]?.side!==atkSide)continue;
+    if(pseudoMoves(b,r,c).some(([mr,mc])=>mr===tr&&mc===tc))return true;
+  }
+  return false;
+}
+function inCheck(b,s){const k=findKing(b,s);return k?attacked(b,opp(s),k.r,k.c):false;}
+function applyMv(b,fr,fc,tr,tc){const nb=clone(b);nb[tr][tc]=nb[fr][fc];nb[fr][fc]=null;return nb;}
+function legalMoves(b,r,c){
+  const p=b[r][c];if(!p)return[];
+  return pseudoMoves(b,r,c).filter(([tr,tc])=>{
+    const nb=applyMv(b,r,c,tr,tc);
+    return!inCheck(nb,p.side)&&!bikjang(nb);
+  });
+}
+function hasAny(b,s){for(let r=0;r<10;r++)for(let c=0;c<9;c++)if(b[r][c]?.side===s&&legalMoves(b,r,c).length>0)return true;return false;}
+
+// ── AI ─────────────────────────────────────────────────────
+function allMoves(b,s){const mv=[];for(let r=0;r<10;r++)for(let c=0;c<9;c++)if(b[r][c]?.side===s)for(const[tr,tc]of legalMoves(b,r,c))mv.push({fr:r,fc:c,tr,tc});return mv;}
+function evalB(b,s){
+  let sc=0;
+  for(let r=0;r<10;r++)for(let c=0;c<9;c++){const p=b[r][c];if(!p||p.type===JANG)continue;const v=PVAL[p.type]||0;sc+=p.side===s?v:-v;}
+  if(inCheck(b,opp(s)))sc+=5;if(inCheck(b,s))sc-=5;
+  return sc;
+}
+function orderMv(b,mv){return mv.slice().sort((a,z)=>(b[z.tr][z.tc]?PVAL[b[z.tr][z.tc].type]||0:0)-(b[a.tr][a.tc]?PVAL[b[a.tr][a.tc].type]||0:0));}
+function minimax(b,depth,alpha,beta,maxP,root){
+  if(depth===0)return evalB(b,root);
+  const cur=maxP?root:opp(root);
+  const mv=orderMv(b,allMoves(b,cur));
+  if(!mv.length){if(inCheck(b,cur))return maxP?-9999:9999;return 0;}
+  if(maxP){let best=-Infinity;for(const m of mv){const sc=minimax(applyMv(b,m.fr,m.fc,m.tr,m.tc),depth-1,alpha,beta,false,root);best=Math.max(best,sc);alpha=Math.max(alpha,sc);if(beta<=alpha)break;}return best;}
+  else{let best=Infinity;for(const m of mv){const sc=minimax(applyMv(b,m.fr,m.fc,m.tr,m.tc),depth-1,alpha,beta,true,root);best=Math.min(best,sc);beta=Math.min(beta,sc);if(beta<=alpha)break;}return best;}
+}
+function aiMove(b,s,skill){
+  const mv=allMoves(b,s);if(!mv.length)return null;
+  const depth=parseInt(skill,10)||0;
+  if(depth===0)return mv[Math.floor(Math.random()*mv.length)];
+  const sh=mv.slice().sort(()=>Math.random()-.5);
+  let best=-Infinity,pick=sh[0];
+  for(const m of sh){const sc=minimax(applyMv(b,m.fr,m.fc,m.tr,m.tc),depth-1,-Infinity,Infinity,false,s);if(sc>best){best=sc;pick=m;}}
+  return pick;
+}
+
+// ── Deep AI (levels 5–7) ───────────────────────────────────
+// Looks 1 move ahead, then 2, then 3, up to maxDepth, each round trying the last round's best move first: that order
+// lets alpha-beta skip far more moves than aiMove does, so it reaches the same depth many times faster. The time
+// limit only guards a slow device: when ms runs out, it plays the best move of the last round that finished, or of
+// the unfinished round when one of its moves beat that move. The first round always finishes, so there is always
+// a move. Returns {move, depth}: depth is the deepest finished round.
+const MATE=9999;
+function deepMove(b,s,maxDepth,ms){
+  const end=Date.now()+ms,TIMEOUT={};
+  let nodes=0,canStop=false;
+  // Negamax with alpha-beta: the score is from the view of `cur`, the side to move. A sooner mate scores higher.
+  function search(b,depth,alpha,beta,cur,ply){
+    if(canStop&&(++nodes&127)===0&&Date.now()>end)throw TIMEOUT;
+    if(depth===0)return evalB(b,cur);
+    const mv=orderMv(b,allMoves(b,cur));
+    if(!mv.length)return inCheck(b,cur)?ply-MATE:0;
+    let best=-Infinity;
+    for(const m of mv){
+      const sc=-search(applyMv(b,m.fr,m.fc,m.tr,m.tc),depth-1,-beta,-alpha,opp(cur),ply+1);
+      if(sc>best)best=sc;if(sc>alpha)alpha=sc;if(alpha>=beta)break;
+    }
+    return best;
+  }
+  // Shuffled first, so that among equally good moves a different one may be played each game.
+  let order=orderMv(b,allMoves(b,s).sort(()=>Math.random()-.5));
+  if(!order.length)return{move:null,depth:0};
+  if(order.length===1)return{move:order[0],depth:0};
+  let pick=order[0],depth=0;
+  for(let d=1;d<=maxDepth;d++){
+    canStop=d>1;
+    let best=-Infinity,bestM=null;
+    try{
+      for(const m of order){
+        const sc=-search(applyMv(b,m.fr,m.fc,m.tr,m.tc),d-1,-Infinity,-best,opp(s),1);
+        if(sc>best){best=sc;bestM=m;}
+      }
+    }catch(e){
+      if(e!==TIMEOUT)throw e;
+      if(bestM)pick=bestM;   // the first move tried is the last round's best, so any bestM is at least as good
+      break;
+    }
+    pick=bestM;depth=d;
+    order=[bestM,...order.filter(m=>m!==bestM)];
+    if(Math.abs(best)>MATE-100||Date.now()>end)break;   // a forced win or loss is found, or the time is up
+  }
+  return{move:pick,depth};
+}
+
+</script>
+
+<script>
+'use strict';
+const PCH={
+  cho:{jang:'楚',sa:'士',sang:'象',ma:'馬',cha:'車',po:'包',sol:'卒'},
+  han:{jang:'漢',sa:'士',sang:'象',ma:'馬',cha:'車',po:'砲',sol:'兵'}
+};
+const CW=560,CH=620,MAR=40,CEL=60;
+const MAX_UNDO=3;
+
+// ── Language (English / 한국어) and board orientation ───────────
+// Every text the page shows comes from I18N; an entry is a string or a function of its arguments.
+const I18N={
+en:{
+  board:'Board Arrangement',boardCho:'🔵 Cho on top',boardHan:'🔴 Han on top',
+  checkAlert:'Check Alert (Janggun)',alertBeep:'Beep',alertText:'“Janggun!” + beep',alertFlash:'Border blinks 3× + beeps',
+  janggunBanner:'JANGGUN!',
+  gameMode:'Game Mode',pvc:'Player vs Computer',pvp:'Player vs Player',
+  playAs:'You Play As (Human)',
+  title:'Janggi',titleNote:'pronounced jahng-ghee',
+  sideOpt:s=>s===CHO?'🔵 Cho':'🔴 Han',
+  card:s=>s===CHO?'🔵 Cho':'🔴 Han',
+  notePvc:'The computer plays the other side.',notePvp:'Two people take turns; enter both names.',
+  playerName:'Player name',arrTitle:'말상차리기: where 馬 (Ma) and 象 (Sang) stand, left · right',
+  aiLevel:'AI Level',level0:'Level 0',levelN:n=>`Level ${n}`,
+  noteRandom:'Plays a random move.',
+  noteExact:n=>`Looks ${n} move${n>1?'s':''} ahead.`,
+  noteDeep:(n,s)=>`Looks ${n} moves ahead; can take up to ${s} s a move.`,
+  clock:'Clock',clockOff:'Off',clockOpt:(m,n,s)=>`${m} min + ${n} × ${s} s`,
+  clockNoteOff:'No clock: take as long as you like.',
+  clockNote:(m,n,s)=>`${m} min each, then ${s} s a move (${n} countdowns). Out of time loses. Starts with a new game.`,
+  byo:(s,n)=>`⏳ ${s}s ×${n}`,
+  timeUpMsg:(l,w)=>`⏰ ${l} ran out of time. ${w} wins!`,timeReason:'Out of time',
+  actions:'Actions',settings:'⚙ Settings',hideSettings:'▲ Hide Settings',newGame:'▶ New Game',
+  undo:'↩ Undo',history:'📋 History',close:'✖ Close',newGameAgain:'🔄 New Game',
+  histTitle:'📋 Game History',histSub:'All games recorded on this device (newest first)',
+  clearAll:'🗑 Clear All',clearConfirm:'Clear all game history?',noGames:'No games recorded yet.',
+  turn:'Turn',score:'Score',captured:'Captured Pieces',moveHistory:'Move History',noMoves:'No moves yet',
+  showRules:'📖 Show Piece Rules',hideRules:'📖 Hide Rules',
+  rCha:'Cha: slides orthogonally; uses palace diagonals',
+  rPo:'Po: jumps over exactly 1 piece; no Po-screen; can\'t capture Po',
+  rMa:'Ma: 1 ortho + 1 diag; blocked at orthogonal step',
+  rSang:'Sang: 1 ortho + 2 diag; blocked at any step',
+  rSa:'Sa: 1 step ortho/diag inside own palace',
+  rJang:'Jang: 1 step ortho/diag inside palace; no Bikjang allowed',
+  rSol:'Sol: forward or sideways; diagonal in enemy palace',
+  rUndo:'↩ Undo: take back the last move, max 3 times per game. Against the computer it takes back your move and its reply.',
+  chooseSettings:'Choose the settings above, then click ▶ New Game.',
+  computer:'Computer',playerDefault:s=>`Player (${s===CHO?'Cho':'Han'})`,
+  short:s=>s===CHO?'🔵 Cho':'🔴 Han',long:s=>s===CHO?'🔵 Cho':'🔴 Han',
+  started:n=>`Game started! ${n} (🔵 Cho) moves first.`,
+  turnMsg:(n,s)=>`${n}'s turn (${I18N.en.long(s)})`,
+  resign:'🏳 Give up',resignConfirm:n=>`Give up? The game ends and counts as a loss for ${n}.`,
+  resignMsg:(l,w)=>`🏳 ${l} gave up. ${w} wins!`,resignReason:'Gave up',
+  janggun:' ⚠️ JANGGUN (將軍)!',janggunHint:'Move your General, block, or capture the attacker.',
+  bikjang:' ⚠️ BIKJANG (비장)!',
+  checkmateMsg:n=>`🎉 CHECKMATE! ${n} wins!`,noLegal:n=>`No legal moves for ${n}. Game over.`,
+  thinking:(n,l)=>`${n} is thinking... (Level ${l})`,aiNoMoves:n=>`${n} has no moves! You win!`,
+  undone:n=>`↩ Move undone. (${n} undo${n!==1?'s':''} remaining this game)`,
+  undoTitle:n=>`Undo last move (${n} remaining this game)`,noUndo:'No undos available',
+  selCancel:'Selection cancelled. Click a piece to select it.',selected:p=>`Selected ${p}`,
+  legalN:n=>`${n} legal move(s)`,
+  oppPiece:p=>`⚠️ That is your opponent's ${p}. Click one of your own pieces.`,
+  noPiece:'⚠️ No piece there. Click one of your pieces to select it.',
+  notLegalDest:'⚠️ Not a legal destination. Choose a highlighted (green) square.',
+  oppPieceDest:p=>`⚠️ Opponent's piece (${p}). Can only move there if shown in red.`,
+  illegal:'⚠️ Illegal move. Select a highlighted destination or pick another piece.',
+  noPossible:p=>`⚠️ ${p} has no possible moves from here.`,
+  inCheckHint:'⚠️ Your General is in CHECK (將軍)! This piece can\'t help without exposing your General.',
+  exposeHint:'⚠️ All moves for this piece would expose your General or create Bikjang (비장). Try another piece.',
+  confirmNew:'End the current game and start a new one?',
+  wins:n=>`🏆 ${n} Wins!`,draw:'🤝 Draw!',drawShort:'🤝 Draw',checkmate:'Checkmate (외통수)',gameOver:'Game Over',
+  noMovesReason:'No legal moves',capturedLbl:'Captured: ',capBy:s=>`${s===CHO?'Cho':'Han'} captured: `,
+  pts:'pts',vsAI:n=>`vs AI Level ${n}`,vsPlayer:'vs Player',movesN:n=>`${n} moves`,
+},
+ko:{
+  board:'판 배치',boardCho:'🔵 초,楚 위',boardHan:'🔴 한,漢 위',
+  checkAlert:'장군 알림',alertBeep:'소리',alertText:'「장군!」 글자 + 소리',alertFlash:'테두리 3번 깜빡임 + 소리',
+  janggunBanner:'장군!',
+  gameMode:'대국 방식',pvc:'사람 대 컴퓨터',pvp:'사람 대 사람',
+  playAs:'내 진영 (사람)',
+  title:'장기',titleNote:'',
+  sideOpt:s=>s===CHO?'🔵 초,楚':'🔴 한,漢',
+  card:s=>s===CHO?'🔵 초,楚':'🔴 한,漢',
+  notePvc:'컴퓨터가 상대편을 둡니다.',notePvp:'두 사람이 번갈아 둡니다. 두 이름을 모두 넣으세요.',
+  playerName:'이름',arrTitle:'말상차리기: 馬(마)와 象(상)의 자리, 왼쪽 · 오른쪽',
+  aiLevel:'컴퓨터 수준',level0:'0단계',levelN:n=>`${n}단계`,
+  noteRandom:'무작위로 둡니다.',
+  noteExact:n=>`${n}수 앞까지 읽습니다.`,
+  noteDeep:(n,s)=>`${n}수 앞까지 읽습니다. 한 수에 ${s}초까지 걸릴 수 있습니다.`,
+  clock:'대국 시계',clockOff:'사용 안 함',clockOpt:(m,n,s)=>`${m}분 + 초읽기 ${s}초 ${n}회`,
+  clockNoteOff:'시계 없음: 시간 제한 없이 둡니다.',
+  clockNote:(m,n,s)=>`각자 ${m}분, 그 뒤 한 수에 ${s}초 (초읽기 ${n}회). 시간을 다 쓰면 집니다. 새 대국부터 적용됩니다.`,
+  byo:(s,n)=>`⏳ ${s}초 ×${n}`,
+  timeUpMsg:(l,w)=>`⏰ ${l} 시간패. ${w} 승리!`,timeReason:'시간패',
+  actions:'메뉴',settings:'⚙ 설정',hideSettings:'▲ 설정 닫기',newGame:'▶ 새 대국',
+  undo:'↩ 무르기',history:'📋 기록',close:'✖ 닫기',newGameAgain:'🔄 새 대국',
+  histTitle:'📋 대국 기록',histSub:'이 기기에 남은 모든 대국 (최근 것부터)',
+  clearAll:'🗑 모두 지우기',clearConfirm:'대국 기록을 모두 지울까요?',noGames:'아직 기록된 대국이 없습니다.',
+  turn:'차례',score:'점수',captured:'잡은 기물',moveHistory:'수 기록',noMoves:'아직 둔 수가 없습니다',
+  showRules:'📖 기물 규칙 보기',hideRules:'📖 규칙 닫기',
+  rCha:'차: 가로세로로 끝까지 이동, 궁 안에서는 대각선도 가능',
+  rPo:'포: 기물 하나를 넘어 이동, 포는 넘을 수도 잡을 수도 없음',
+  rMa:'마: 직선 1칸 + 대각선 1칸, 직선 칸이 막히면 못 감',
+  rSang:'상: 직선 1칸 + 대각선 2칸, 가는 길이 막히면 못 감',
+  rSa:'사: 궁 안에서 직선·대각선 1칸',
+  rJang:'장: 궁 안에서 직선·대각선 1칸, 빅장은 둘 수 없음',
+  rSol:'졸/병: 앞이나 옆으로 1칸, 상대 궁 안에서는 앞쪽 대각선도 가능',
+  rUndo:'↩ 무르기: 마지막 수를 무름, 한 대국에 3번까지. 컴퓨터와 둘 때는 내 수와 컴퓨터의 응수를 함께 무름',
+  chooseSettings:'위에서 설정을 고른 뒤 ▶ 새 대국을 누르세요.',
+  computer:'컴퓨터',playerDefault:s=>`선수 (${s===CHO?'초':'한'})`,
+  short:s=>s===CHO?'🔵 초':'🔴 한',long:s=>s===CHO?'🔵 초,楚':'🔴 한,漢',
+  started:n=>`대국 시작! ${n} (🔵 초) 먼저 둡니다.`,
+  turnMsg:(n,s)=>`${n} 차례 (${I18N.ko.long(s)})`,
+  resign:'🏳 기권',resignConfirm:n=>`기권할까요? 대국이 끝나고 ${n}의 패배로 기록됩니다.`,
+  resignMsg:(l,w)=>`🏳 ${l} 기권. ${w} 승리!`,resignReason:'기권',
+  janggun:' ⚠️ 장군(將軍)!',janggunHint:'장을 피하거나, 길을 막거나, 공격한 기물을 잡으세요.',
+  bikjang:' ⚠️ 빅장!',
+  checkmateMsg:n=>`🎉 외통수! ${n} 승리!`,noLegal:n=>`${n}: 둘 수 있는 수가 없습니다. 대국 끝.`,
+  thinking:(n,l)=>`${n} 생각 중... (${l}단계)`,aiNoMoves:n=>`${n}: 둘 수가 없습니다! 당신이 이겼습니다!`,
+  undone:n=>`↩ 한 수 물렀습니다. (이번 대국에 ${n}번 남음)`,
+  undoTitle:n=>`마지막 수 무르기 (${n}번 남음)`,noUndo:'무를 수 없습니다',
+  selCancel:'선택을 취소했습니다. 기물을 눌러 고르세요.',selected:p=>`선택: ${p}`,
+  legalN:n=>`둘 수 있는 곳 ${n}개`,
+  oppPiece:p=>`⚠️ 상대의 ${p}입니다. 내 기물을 누르세요.`,
+  noPiece:'⚠️ 그곳에는 기물이 없습니다. 내 기물을 눌러 고르세요.',
+  notLegalDest:'⚠️ 갈 수 없는 곳입니다. 초록색으로 표시된 곳을 고르세요.',
+  oppPieceDest:p=>`⚠️ 상대 기물(${p})입니다. 빨간 테두리가 있을 때만 잡을 수 있습니다.`,
+  illegal:'⚠️ 둘 수 없는 수입니다. 표시된 곳을 고르거나 다른 기물을 고르세요.',
+  noPossible:p=>`⚠️ ${p}: 여기서 움직일 곳이 없습니다.`,
+  inCheckHint:'⚠️ 장군입니다! 이 기물로는 장을 지킬 수 없습니다.',
+  exposeHint:'⚠️ 이 기물의 수는 모두 장을 위험하게 하거나 빅장이 됩니다. 다른 기물을 고르세요.',
+  confirmNew:'지금 대국을 끝내고 새 대국을 시작할까요?',
+  wins:n=>`🏆 ${n} 승리!`,draw:'🤝 무승부!',drawShort:'🤝 무승부',checkmate:'외통수',gameOver:'대국 끝',
+  noMovesReason:'둘 수 없음',capturedLbl:'잡은 기물: ',capBy:s=>s===CHO?'초가 잡은 기물: ':'한이 잡은 기물: ',
+  pts:'점',vsAI:n=>`컴퓨터 ${n}단계와`,vsPlayer:'사람끼리',movesN:n=>`${n}수`,
+}};
+const LK='jangi_lang',TK='jangi_top';
+// The language is the whole app's, chosen in its menu bar (i18n.js keeps it under the same key); English until then,
+// and for a language this game has no text for yet.
+const gameLang=l=>I18N[l]?l:'en';
+let LANG=gameLang(localStorage.getItem(LK));
+let TOP=localStorage.getItem(TK)==='han'?HAN:CHO;   // the side drawn at the top of the board
+function t(k,...a){const v=I18N[LANG][k]??I18N.en[k];return typeof v==='function'?v(...a):v;}
+// Puts the current language's text into the page; the parts that depend on the game are redrawn too.
+function applyLang(){
+  document.documentElement.lang=LANG;
+  for(const el of document.querySelectorAll('[data-i18n]')){
+    const k=el.dataset.i18n,m=/^level([1-9])$/.exec(k);
+    el.textContent=m?t('levelN',+m[1]):t(k);
+  }
+  for(const o of document.querySelectorAll('#clock-sel option:not([data-i18n])'))o.textContent=t('clockOpt',...o.value.split(',').map(Number));
+  showClockNote();
+  for(const el of document.querySelectorAll('[data-i18n-ph]'))el.placeholder=t(el.dataset.i18nPh);
+  for(const el of document.querySelectorAll('[data-i18n-title]'))el.title=t(el.dataset.i18nTitle);
+  for(const s of[CHO,HAN]){
+    document.getElementById(`side-opt-${s}`).textContent=t('sideOpt',s);
+    document.getElementById(`card-${s}`).textContent=t('card',s);
+    document.getElementById(`go-side-${s}`).textContent=t('long',s);
+  }
+  document.getElementById('settings-btn').textContent=
+    document.getElementById('controls').classList.contains('show-settings')?t('hideSettings'):t('settings');
+  const rp=document.getElementById('rules-panel').classList.contains('show');
+  document.getElementById('rules-tog').textContent=rp?t('hideRules'):t('showRules');
+  onModeChange();refreshUndoBtn();
+  if(GS){drawBoard();showStatus();}else{setStatus(()=>t('chooseSettings'),'');}
+  if(document.getElementById('history-overlay').classList.contains('show'))renderHist();
+}
+// a language chosen in the menu bar reaches the game at once
+addEventListener('storage',e=>{if(e.key===LK&&e.newValue&&gameLang(e.newValue)!==LANG){LANG=gameLang(e.newValue);applyLang();}});
+// Turning the board is only a view: the game keeps Cho on rows 0–3 and the rules never see the flip.
+function onBoardChange(){TOP=document.getElementById('top-sel').value;localStorage.setItem(TK,TOP);applyLang();}
+
+// ── Canvas ─────────────────────────────────────────────────
+const canvas=document.getElementById('board');
+const ctx=canvas.getContext('2d');
+function b2c(r,c){if(TOP===HAN){r=9-r;c=8-c;}return{x:MAR+c*CEL,y:MAR+r*CEL};}
+function c2b(x,y){let c=Math.round((x-MAR)/CEL),r=Math.round((y-MAR)/CEL);if(!(r>=0&&r<10&&c>=0&&c<9))return null;if(TOP===HAN){r=9-r;c=8-c;}return{r,c};}
+
+// ── Audio ──────────────────────────────────────────────────
+let AC=null;
+function getAC(){if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC;}
+function tone(f,t,d,v,delay=0){try{const ac=getAC(),o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,ac.currentTime+delay);g.gain.exponentialRampToValueAtTime(0.001,ac.currentTime+delay+d);o.start(ac.currentTime+delay);o.stop(ac.currentTime+delay+d+.01);}catch(e){}}
+function sndMove(){tone(300,'sine',.07,.25);tone(210,'sine',.05,.12,.06);}
+function sndCapture(){tone(180,'sawtooth',.18,.35);tone(110,'sine',.22,.2,.06);tone(250,'sine',.1,.15,.12);}
+function sndCheck(){tone(550,'sine',.13,.3);tone(770,'sine',.11,.25,.14);}
+function sndWin(){[523,659,784,1046].forEach((f,i)=>tone(f,'sine',.45,.3,i*.13));}
+function sndBad(){tone(120,'sawtooth',.08,.2);}
+function sndDeselect(){tone(400,'sine',.04,.1);}
+function sndUndo(){tone(350,'sine',.05,.2);tone(280,'sine',.08,.15,.04);}
+
+// ── Check alert (장군) ─────────────────────────────────────
+// How a check is announced: the board's frame blinking three times with a beep for each (the default), a beep alone,
+// or the word rising over the board. The choice is kept on this device and can be changed during a game.
+const AK='jangi_alert',ALERTS=['flash','beep','text'];
+let ALERT=ALERTS.includes(localStorage.getItem(AK))?localStorage.getItem(AK):'flash';
+function onAlertChange(){ALERT=document.getElementById('alert-sel').value;localStorage.setItem(AK,ALERT);}
+function restartAnim(el,cls){el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);}
+function alertCheck(){
+  if(ALERT==='flash'){restartAnim(canvas,'check-flash');[0,.5,1].forEach(d=>tone(660,'sine',.15,.28,d));return;}
+  sndCheck();
+  if(ALERT==='text'){const b=document.getElementById('check-banner');b.textContent=t('janggunBanner');restartAnim(b,'show');}
+}
+
+// ── Animation ──────────────────────────────────────────────
+let anim=null;
+function easeOut(t){return 1-Math.pow(1-t,3);}
+function startAnim(fr,fc,tr,tc,piece,done){
+  const s=b2c(fr,fc),e=b2c(tr,tc);
+  anim={fr,fc,tr,tc,piece,sx:s.x,sy:s.y,ex:e.x,ey:e.y,t0:performance.now(),dur:280,parts:[],done};
+  requestAnimationFrame(animLoop);
+}
+function addParts(x,y,hue){
+  if(!anim)return;
+  for(let i=0;i<10;i++){const a=(i/10)*Math.PI*2+Math.random()*.3,sp=35+Math.random()*35;
+    anim.parts.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,r:3+Math.random()*3,life:1,hue:hue+Math.floor(Math.random()*20)});}
+}
+function animLoop(ts){
+  if(!anim)return;
+  const t=Math.min((ts-anim.t0)/anim.dur,1),dt=.016;
+  anim.parts=anim.parts.filter(p=>p.life>.01);
+  anim.parts.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.88;p.vy*=.88;p.life-=dt*2.8;});
+  drawBoard(easeOut(t));
+  if(t<1||anim.parts.length>0){requestAnimationFrame(animLoop);}
+  else{const d=anim.done;anim=null;drawBoard();if(d)d();}
+}
+
+// ── History ────────────────────────────────────────────────
+const HK='jangi_history',NK='jangi_names';
+function getHist(){try{return JSON.parse(localStorage.getItem(HK))||[];}catch{return[];}}
+function saveHist(g){const h=getHist();h.push(g);localStorage.setItem(HK,JSON.stringify(h));}
+function clearHistory(){if(!confirm(t('clearConfirm')))return;localStorage.removeItem(HK);renderHist();}
+function loadNames(){try{return JSON.parse(localStorage.getItem(NK))||{};}catch{return{};}}
+function rememberName(s,el){if(el.readOnly)return;const n=loadNames();n[s]=el.value.trim();localStorage.setItem(NK,JSON.stringify(n));}
+
+// ── Game state ─────────────────────────────────────────────
+let GS=null, undoStack=[];
+// Each game gets a number; a timer or animation callback left over from an earlier game sees a different
+// number and does nothing, so it can never move or end the game that replaced it.
+let gameSeq=0;
+function isCurrent(id){return GS&&GS.id===id;}
+
+function mkBoard(cArr,hArr){
+  const b=Array(10).fill(null).map(()=>Array(9).fill(null));
+  const p=(r,c,t,s)=>b[r][c]={type:t,side:s};
+  function decode(arr){
+    if(arr==='ma-sang')arr='ms-sm';if(arr==='sang-ma')arr='sm-ms';
+    const[left,right]=arr.split('-');
+    return{c1:left==='ms'?MA:SANG,c2:left==='ms'?SANG:MA,c6:right==='ms'?MA:SANG,c7:right==='ms'?SANG:MA};
+  }
+  const ca=decode(cArr),ha=decode(hArr);
+  p(0,0,CHA,CHO);p(0,1,ca.c1,CHO);p(0,2,ca.c2,CHO);p(0,3,SA,CHO);p(0,5,SA,CHO);p(0,6,ca.c6,CHO);p(0,7,ca.c7,CHO);p(0,8,CHA,CHO);
+  p(1,4,JANG,CHO);p(2,1,PO,CHO);p(2,7,PO,CHO);[0,2,4,6,8].forEach(c=>p(3,c,SOL,CHO));
+  p(9,0,CHA,HAN);p(9,1,ha.c1,HAN);p(9,2,ha.c2,HAN);p(9,3,SA,HAN);p(9,5,SA,HAN);p(9,6,ha.c6,HAN);p(9,7,ha.c7,HAN);p(9,8,CHA,HAN);
+  p(8,4,JANG,HAN);p(7,1,PO,HAN);p(7,7,PO,HAN);[0,2,4,6,8].forEach(c=>p(6,c,SOL,HAN));
+  return b;
+}
+
+function startGame(){
+  const cn=document.getElementById('name-cho').value.trim()||t('playerDefault',CHO);
+  const hn=document.getElementById('name-han').value.trim()||t('playerDefault',HAN);
+  const mode=document.getElementById('mode-sel').value;
+  const pSide=document.getElementById('side-sel').value;
+  const skill=document.getElementById('skill-sel').value;
+  GS={
+    board:mkBoard(document.getElementById('arr-cho').value,document.getElementById('arr-han').value),turn:CHO,sel:null,validMv:[],
+    scores:{cho:0,han:0},cap:{cho:[],han:[]},gameOver:false,
+    mode,pSide,skill,names:{cho:cn,han:hn},hist:[],lastMv:null,
+    undosUsed:0,  // ← track how many undos consumed this game
+    id:++gameSeq
+  };
+  undoStack=[];anim=null;stopAI();   // stop any move still being drawn or worked out for the previous game
+  startClock(document.getElementById('clock-sel').value);
+  document.getElementById('board').hidden=false;document.getElementById('side-panel').hidden=false;
+  foldSettings(true);
+  document.getElementById('lbl-cho').textContent=`🔵 ${cn}`;
+  document.getElementById('lbl-han').textContent=`🔴 ${hn}`;
+  refreshUndoBtn();
+  setStatus(()=>t('started',cn),'');
+  drawBoard();
+  const id=GS.id;
+  if(mode==='pvc'&&pSide!==CHO)setTimeout(()=>doAI(id),600);
+}
+
+// ── Setup UI ───────────────────────────────────────────────
+// While a game is under way the settings fold into a one-line bar, so the board gets the attention.
+function foldSettings(playing){
+  const c=document.getElementById('controls');
+  c.classList.toggle('playing',playing);c.classList.remove('show-settings');
+  document.getElementById('panel-history-btn').hidden=!playing;
+  document.getElementById('settings-btn').textContent=t('settings');
+}
+function toggleSettings(){
+  const open=document.getElementById('controls').classList.toggle('show-settings');
+  document.getElementById('settings-btn').textContent=open?t('hideSettings'):t('settings');
+}
+// The settings on the page are the whole setup; ask before ending a game that is under way.
+function newGame(){
+  if(GS&&!GS.gameOver&&GS.hist.length&&!confirm(t('confirmNew')))return;
+  startGame();
+}
+// Player vs Computer: the human plays the "You Play As" side, the computer the other one.
+function refreshNames(){
+  const last=loadNames(),isPvC=document.getElementById('mode-sel').value==='pvc',pSide=document.getElementById('side-sel').value;
+  for(const s of[CHO,HAN]){
+    const el=document.getElementById(`name-${s}`),computer=isPvC&&s!==pSide;
+    const saved=last[s]&&!['Computer','컴퓨터'].includes(last[s])?last[s]:'';
+    el.readOnly=computer;el.value=computer?t('computer'):saved;
+  }
+}
+function onModeChange(){
+  const isPvC=document.getElementById('mode-sel').value==='pvc';
+  document.getElementById('side-sel').disabled=!isPvC;
+  document.getElementById('side-note').textContent=isPvC?t('notePvc'):t('notePvp');
+  document.getElementById('skill-group').hidden=!isPvC;   // the AI level only matters against the computer
+  refreshNames();showSkillNote();
+}
+
+// ── Overlays ───────────────────────────────────────────────
+function closeOverlay(id){document.getElementById(id).classList.remove('show');}
+
+function showGameOver(reason,loser){
+  if(!GS)return;
+  const{scores,cap,names}=GS;
+  const winner=loser?opp(loser):scores.cho>scores.han?CHO:scores.han>scores.cho?HAN:'draw';
+  const wName=winner==='draw'?t('drawShort'):names[winner];
+  const ti=document.getElementById('go-title');
+  ti.textContent=winner==='draw'?t('draw'):t('wins',wName);
+  ti.style.color=winner===CHO?'#7ec8e3':winner===HAN?'#ffb3b3':'#ffd700';
+  document.getElementById('go-subtitle').textContent=`${reason==='checkmate'?t('checkmate'):reason==='resign'?t('resignReason'):reason==='time'?t('timeReason'):t('gameOver')} — ${new Date().toLocaleString()}`;
+  const fmt=(arr,s)=>arr.length?arr.map(t=>PCH[s][t]).join(' '):'—';
+  for(const s of[CHO,HAN]){
+    const isW=s===winner;
+    document.getElementById(`go-${s}`).className=`go-card ${s}-card ${isW?'winner':'loser'}`;
+    document.getElementById(`go-${s}-name`).textContent=names[s];
+    document.getElementById(`go-${s}-pts`).textContent=scores[s];
+    document.getElementById(`go-${s}-cap`).textContent=t('capturedLbl')+fmt(cap[s],opp(s));
+  }
+  document.getElementById('gameover-overlay').classList.add('show');
+  foldSettings(false);
+  saveHist({ts:Date.now(),date:new Date().toLocaleString(),mode:GS.mode,skill:GS.skill,
+    players:{cho:names.cho,han:names.han},scores:{cho:scores.cho,han:scores.han},
+    winner,winnerName:wName,reason,moves:GS.hist.length});
+}
+function showHistory(){renderHist();document.getElementById('history-overlay').classList.add('show');}
+function renderHist(){
+  const list=document.getElementById('hist-list');
+  const h=getHist().slice().reverse();
+  if(!h.length){list.innerHTML=`<div class="hist-empty">${t('noGames')}</div>`;return;}
+  list.innerHTML=h.map(g=>{
+    const wc=g.winner===CHO?'#7ec8e3':g.winner===HAN?'#ffb3b3':'#ffd700';
+    const wt=g.winner==='draw'?t('drawShort'):`🏆 ${g.winnerName}`;
+    return`<div class="hist-entry"><div class="he-top"><span class="he-winner" style="color:${wc}">${wt}</span><span class="he-date">${g.date}</span></div>
+    <div class="he-scores"><span style="color:#7ec8e3">🔵 ${g.players?.cho||'Cho'}: ${g.scores?.cho??0}${t('pts')}</span><span style="color:#ffb3b3">🔴 ${g.players?.han||'Han'}: ${g.scores?.han??0}${t('pts')}</span><span style="color:#888">${g.mode==='pvc'?t('vsAI',g.skill):t('vsPlayer')}</span><span style="color:#666">${t('movesN',g.moves||0)}</span></div>
+    <div class="he-reason">${g.reason==='checkmate'?t('checkmate'):g.reason==='no_moves'?t('noMovesReason'):g.reason==='resign'?t('resignReason'):g.reason==='time'?t('timeReason'):g.reason||''}</div></div>`;
+  }).join('');
+}
+
+// ── Give up ────────────────────────────────────────────────
+// The side that gives up loses whatever the points; the points stay as they are in the record.
+// Against the computer it is always the human's side; between two people, the side to move.
+function resign(){
+  if(!GS||GS.gameOver||anim)return;
+  const loser=GS.mode==='pvc'?GS.pSide:GS.turn;
+  if(!confirm(t('resignConfirm',GS.names[loser])))return;
+  GS.gameOver=true;GS.sel=null;GS.validMv=[];stopAI();
+  const ln=GS.names[loser],wn=GS.names[opp(loser)];
+  setStatus(()=>t('resignMsg',ln,wn),'');
+  refreshUndoBtn();drawBoard();
+  showGameOver('resign',loser);
+}
+
+// ── Undo (max 3 per game, 1 move at a time) ────────────────
+function refreshUndoBtn(){
+  const btn=document.getElementById('undo-btn');
+  const badge=document.getElementById('undo-badge');
+  const remaining=GS?MAX_UNDO-GS.undosUsed:MAX_UNDO;
+  badge.textContent=remaining;
+  const canUndo=GS&&!GS.gameOver&&undoTarget()>=0&&GS.undosUsed<MAX_UNDO;
+  btn.disabled=!canUndo;
+  btn.title=canUndo?t('undoTitle',remaining):t('noUndo');
+}
+
+// The snapshot an undo goes back to: the last one between two people; against the computer, the last one where it
+// was the person's turn, so the computer's reply goes back with the person's move and the person is to move again.
+// -1 when there is none (the computer's opening move alone can't be undone).
+function undoTarget(){
+  if(GS.mode!=='pvc')return undoStack.length-1;
+  for(let i=undoStack.length-1;i>=0;i--)if(undoStack[i].turn===GS.pSide)return i;
+  return -1;
+}
+function undoMove(){
+  if(!GS||GS.gameOver||undoTarget()<0||GS.undosUsed>=MAX_UNDO)return;
+  stopAI();anim=null;   // a move still being drawn is dropped, so it can't carry on the game after the undo
+  if(!clockTick())return;   // a side whose time has just run out has lost: nothing to undo
+  const i=undoTarget(),saved=undoStack[i];
+  undoStack.length=i;
+  GS.board=saved.board;
+  GS.turn=saved.turn;
+  GS.scores={...saved.scores};
+  GS.cap={cho:[...saved.cap.cho],han:[...saved.cap.han]};
+  GS.hist=[...saved.hist];
+  GS.lastMv=saved.lastMv;
+  clockRestore(saved.clock);
+  GS.gameOver=false;
+  GS.undosUsed++;   // consume one undo token
+  GS.sel=null;GS.validMv=[];
+  sndUndo();
+  const remaining=MAX_UNDO-GS.undosUsed;
+  setStatus(()=>t('undone',remaining),'');
+  refreshUndoBtn();
+  drawBoard();
+}
+
+// ── Execute move ───────────────────────────────────────────
+function execMove(fr,fc,tr,tc){
+  if(!GS||GS.gameOver)return;
+  if(!clockTick())return;   // a move made after the time ran out doesn't count
+  // Save snapshot for potential undo
+  undoStack.push({board:clone(GS.board),turn:GS.turn,scores:{...GS.scores},cap:{cho:[...GS.cap.cho],han:[...GS.cap.han]},hist:[...GS.hist],lastMv:GS.lastMv,clock:clockSnap()});
+  clockMoved(GS.turn);
+  const piece=GS.board[fr][fc],cap=GS.board[tr][tc];
+  cap?sndCapture():sndMove();
+  GS.board[tr][tc]=GS.board[fr][fc];GS.board[fr][fc]=null;GS.lastMv={fr,fc,tr,tc};
+  if(cap){GS.cap[GS.turn].push(cap.type);GS.scores[GS.turn]+=PVAL[cap.type]||0;}
+  const cols='ABCDEFGHI';
+  GS.hist.push(`${GS.turn===CHO?'🔵':'🔴'} ${PCH[piece.side][piece.type]} ${cols[fc]}${10-fr}→${cols[tc]}${10-tr}${cap?' ✕'+PCH[cap.side][cap.type]:''}`);
+  GS.sel=null;GS.validMv=[];
+  const next=opp(GS.turn);GS.turn=next;
+  const id=GS.id;
+  startAnim(fr,fc,tr,tc,piece,()=>{
+    if(!isCurrent(id)||GS.gameOver)return;   // the game may have ended on time while the move was drawn
+    if(cap){const{x,y}=b2c(tr,tc);addParts(x,y,cap.side===CHO?200:10);requestAnimationFrame(animLoop);}
+    if(!hasAny(GS.board,next)){
+      GS.gameOver=true;
+      if(inCheck(GS.board,next)){sndWin();const wn=GS.names[opp(next)];setStatus(()=>t('checkmateMsg',wn),'');setTimeout(()=>{if(isCurrent(id))showGameOver('checkmate',next);},600);}
+      else{const nn=GS.names[next];setStatus(()=>t('noLegal',nn),'');setTimeout(()=>{if(isCurrent(id))showGameOver('no_moves');},600);}
+      refreshUndoBtn();drawBoard();return;
+    }
+    const nn=GS.names[next],chk=inCheck(GS.board,next),bik=bikjang(GS.board);
+    if(chk)alertCheck();
+    setStatus(()=>t('turnMsg',nn,next)+(chk?t('janggun'):'')+(bik?t('bikjang'):''),()=>chk?t('janggunHint'):'');
+    refreshUndoBtn();drawBoard();
+    if(GS.mode==='pvc'&&GS.turn!==GS.pSide&&!GS.gameOver)setTimeout(()=>doAI(id),400);
+  });
+}
+
+// The AI level is how many moves ahead the computer looks; level 0 plays at random. Levels 1–4 think on the page with
+// aiMove. Levels 5–7 think in a worker with deepMove, which is much faster at those depths and leaves the page
+// working; DEEP_SECS is their time limit, which only a slow device should reach.
+const DEEP_SECS={5:30,6:30,7:90};
+function showSkillNote(){
+  const n=+document.getElementById('skill-sel').value;
+  document.getElementById('skill-note').textContent=n===0?t('noteRandom'):DEEP_SECS[n]?t('noteDeep',n,DEEP_SECS[n]):t('noteExact',n);
+}
+// A new AI level applies to the game in progress from the computer's next move on.
+function onSkillChange(){
+  showSkillNote();
+  if(!GS||GS.mode!=='pvc'||GS.gameOver)return;
+  GS.skill=document.getElementById('skill-sel').value;
+  showStatus();
+}
+
+// The computer moves only in its own game, only against a person, and only on its turn.
+function doAI(id){
+  const ready=()=>isCurrent(id)&&GS.mode==='pvc'&&!GS.gameOver&&GS.turn!==GS.pSide;
+  if(!ready())return;
+  const nm=GS.names[GS.turn];
+  setStatus(()=>t('thinking',nm,GS.skill),'');
+  const play=m=>{
+    if(!m){GS.gameOver=true;setStatus(()=>t('aiNoMoves',nm),'');showGameOver('no_moves');refreshUndoBtn();drawBoard();return;}
+    execMove(m.fr,m.fc,m.tr,m.tc);
+  };
+  setTimeout(()=>{
+    if(!ready())return;
+    const depth=+GS.skill;
+    if(!DEEP_SECS[depth]){play(aiMove(GS.board,GS.turn,GS.skill));return;}
+    const job=++aiSeq;
+    const ms=Math.min(DEEP_SECS[depth]*1000,clockAvail(GS.turn));
+    aiStop=thinkDeep(clone(GS.board),GS.turn,depth,ms,r=>{if(job===aiSeq&&ready()){aiStop=null;play(r.move);}});
+  },50);
+}
+
+// ── Levels 5–7 in a worker ─────────────────────────────────
+// The worker runs the engine script and answers with deepMove's result. Where a worker can't start, the search
+// runs on the page instead, which then waits for it. New Game, Undo and Give up stop a search under way (stopAI):
+// its answer, if one still comes, has an old job number and is ignored.
+let aiSeq=0,aiStop=null,engineUrl=null;
+function stopAI(){aiSeq++;if(aiStop){aiStop();aiStop=null;}}
+function thinkDeep(board,side,depth,ms,done){
+  const onPage=()=>setTimeout(()=>done(deepMove(board,side,depth,ms)),0);
+  let w;
+  try{
+    engineUrl??=URL.createObjectURL(new Blob([document.getElementById('engine').textContent,
+      '\nonmessage=e=>postMessage(deepMove(e.data.board,e.data.side,e.data.depth,e.data.ms));'],{type:'text/javascript'}));
+    w=new Worker(engineUrl);
+  }catch(e){onPage();return()=>{};}
+  w.onmessage=e=>{w.terminate();done(e.data);};
+  w.onerror=e=>{e.preventDefault();w.terminate();onPage();};
+  w.postMessage({board,side,depth,ms});
+  return()=>w.terminate();
+}
+
+// ── Clock: base time + countdown (초읽기) ─────────────────
+// Only the clock of the side to move runs. When a side's base time is used up, each of its moves must be made within
+// one countdown; a move in time starts the next countdown afresh, and going over uses one up. Losing the last one
+// loses the game, whatever the points. It counts for the computer too. The choice applies from the next new game.
+// Undo puts the clocks back to where they were when the undone move was made.
+let clockTimer=null;
+function showClockNote(){
+  const v=document.getElementById('clock-sel').value;
+  document.getElementById('clock-note').textContent=v?t('clockNote',...v.split(',').map(Number)):t('clockNoteOff');
+}
+function startClock(v){
+  clearInterval(clockTimer);clockTimer=null;
+  document.getElementById('clock-section').hidden=!v;
+  if(!v){GS.clock=null;return;}
+  const[m,n,sec]=v.split(',').map(Number);
+  GS.clock={period:sec*1000,main:{cho:m*60000,han:m*60000},periods:{cho:n,han:n},cur:{cho:sec*1000,han:sec*1000},last:performance.now()};
+  const id=GS.id;
+  clockTimer=setInterval(()=>{if(isCurrent(id)&&clockTick())renderClock();},100);
+}
+// Charges the time since the last tick to the side to move. False when that side ran out of time (the game is then over).
+function clockTick(){
+  const c=GS&&GS.clock;
+  if(!c)return true;
+  const now=performance.now();let ms=now-c.last;c.last=now;
+  if(GS.gameOver){clearInterval(clockTimer);clockTimer=null;return false;}
+  const s=GS.turn;
+  if(c.main[s]>=ms){c.main[s]-=ms;return true;}
+  ms-=c.main[s];c.main[s]=0;
+  while(ms>=c.cur[s]){
+    ms-=c.cur[s];c.periods[s]--;c.cur[s]=c.period;
+    if(c.periods[s]<=0){c.cur[s]=0;timeOut(s);return false;}
+  }
+  c.cur[s]-=ms;
+  return true;
+}
+// Side s has just moved (its time is charged already): if it is in its countdowns, its next one starts full.
+function clockMoved(s){
+  if(GS.clock&&GS.clock.main[s]===0)GS.clock.cur[s]=GS.clock.period;
+}
+// Undo rewinds the clocks with the board: both sides get back the time they had when the undone move was made.
+function clockSnap(){const c=GS.clock;return c&&{main:{...c.main},periods:{...c.periods},cur:{...c.cur}};}
+function clockRestore(snap){
+  const c=GS.clock;if(!c||!snap)return;
+  c.main={...snap.main};c.periods={...snap.periods};c.cur={...snap.cur};c.last=performance.now();
+}
+// How long side s may still think before losing on time, less a margin for drawing the move.
+function clockAvail(s){
+  const c=GS.clock;
+  if(!c)return Infinity;
+  return Math.max(300,(c.main[s]>0?c.main[s]+c.period:c.cur[s])-1500);
+}
+function timeOut(loser){
+  GS.gameOver=true;GS.sel=null;GS.validMv=[];stopAI();
+  clearInterval(clockTimer);clockTimer=null;
+  sndBad();
+  const ln=GS.names[loser],wn=GS.names[opp(loser)];
+  setStatus(()=>t('timeUpMsg',ln,wn),'');
+  refreshUndoBtn();drawBoard();
+  showGameOver('time',loser);
+}
+function renderClock(){
+  const c=GS&&GS.clock;
+  if(!c)return;
+  for(const s of[CHO,HAN]){
+    const sec=x=>Math.ceil(x/1000);
+    const main=sec(c.main[s]);
+    document.getElementById(`clk-lbl-${s}`).textContent=`${s===CHO?'🔵':'🔴'} ${GS.names[s]}`;
+    document.getElementById(`clk-${s}`).textContent=c.main[s]>0?`${Math.floor(main/60)}:${String(main%60).padStart(2,'0')}`:t('byo',sec(c.cur[s]),c.periods[s]);
+    const row=document.getElementById(`clock-${s}`);
+    row.classList.toggle('clock-run',!GS.gameOver&&GS.turn===s);
+    row.classList.toggle('clock-byo',c.main[s]===0);
+  }
+}
+
+// ── Click handler ──────────────────────────────────────────
+canvas.addEventListener('click',e=>{
+  if(!GS||GS.gameOver||anim)return;
+  if(GS.mode==='pvc'&&GS.turn!==GS.pSide)return;
+  const rect=canvas.getBoundingClientRect();
+  const pos=c2b((e.clientX-rect.left)*(canvas.width/rect.width),(e.clientY-rect.top)*(canvas.height/rect.height));
+  if(!pos)return;
+  const{r,c}=pos,piece=GS.board[r][c];
+
+  if(GS.sel){
+    if(GS.sel.r===r&&GS.sel.c===c){
+      // Same piece → deselect
+      sndDeselect();GS.sel=null;GS.validMv=[];
+      setStatus('',()=>t('selCancel'));
+      drawBoard();return;
+    }
+    if(GS.validMv.some(([mr,mc])=>mr===r&&mc===c)){
+      execMove(GS.sel.r,GS.sel.c,r,c);return;
+    }
+    if(piece?.side===GS.turn){
+      GS.sel={r,c};GS.validMv=legalMoves(GS.board,r,c);
+      const nm=PCH[piece.side][piece.type];
+      {const n=GS.validMv.length,h=n?null:noMoveHint(r,c);setStatus(()=>t('selected',nm),()=>n?t('legalN',n):h());}
+      drawBoard();return;
+    }
+    sndBad();setStatus('',illegalHint(r,c,piece));
+    GS.sel=null;GS.validMv=[];drawBoard();
+  }else{
+    if(piece?.side===GS.turn){
+      GS.sel={r,c};GS.validMv=legalMoves(GS.board,r,c);
+      const nm=PCH[piece.side][piece.type];
+      {const n=GS.validMv.length,h=n?null:noMoveHint(r,c);setStatus(()=>t('selected',nm),()=>n?t('legalN',n):h());}
+      drawBoard();
+    }else if(piece){
+      {const pn=PCH[piece.side][piece.type];setStatus('',()=>t('oppPiece',pn));}
+    }else{
+      setStatus('',()=>t('noPiece'));
+    }
+  }
+});
+
+// Both hints decide now which message applies and return a function that words it in the current language.
+function illegalHint(r,c,piece){
+  if(!piece)return()=>t('notLegalDest');
+  const pn=PCH[piece.side][piece.type];
+  if(piece.side!==GS.turn)return()=>t('oppPieceDest',pn);
+  return()=>t('illegal');
+}
+function noMoveHint(r,c){
+  const p=GS.board[r][c];if(!p)return()=>'';
+  const pn=PCH[p.side][p.type];
+  if(!pseudoMoves(GS.board,r,c).length)return()=>t('noPossible',pn);
+  if(inCheck(GS.board,p.side))return()=>t('inCheckHint');
+  return()=>t('exposeHint');
+}
+
+// ── Drawing ────────────────────────────────────────────────
+function drawPiece(x,y,piece,sel){
+  const ic=piece.side===CHO;
+  ctx.shadowColor=ic?'#4af':'#f44';ctx.shadowBlur=sel?18:6;
+  const g=ctx.createRadialGradient(x-5,y-5,3,x,y,22);
+  if(ic){g.addColorStop(0,'#2060a0');g.addColorStop(1,'#0a2040');}else{g.addColorStop(0,'#a02030');g.addColorStop(1,'#400010');}
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,22,0,2*Math.PI);ctx.fill();
+  ctx.strokeStyle=ic?'#6af':'#f88';ctx.lineWidth=sel?3:1.5;ctx.beginPath();ctx.arc(x,y,22,0,2*Math.PI);ctx.stroke();
+  ctx.shadowBlur=0;
+  ctx.strokeStyle=ic?'rgba(100,180,255,0.3)':'rgba(255,120,120,0.3)';ctx.lineWidth=1;ctx.beginPath();ctx.arc(x,y,17,0,2*Math.PI);ctx.stroke();
+  ctx.fillStyle=ic?'#aee4ff':'#ffd0d0';ctx.font='bold 17px serif';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillText(PCH[piece.side][piece.type],x,y+1);
+}
+
+function drawBoard(animT){
+  if(!GS)return;
+  const isAnim=anim&&animT!==undefined&&animT<1;
+  ctx.clearRect(0,0,CW,CH);
+  const bg=ctx.createLinearGradient(0,0,CW,CH);bg.addColorStop(0,'#c8a060');bg.addColorStop(1,'#b8905a');
+  ctx.fillStyle=bg;ctx.fillRect(MAR-22,MAR-22,8*CEL+44,9*CEL+44);
+  ctx.strokeStyle='#5c3000';ctx.lineWidth=2;ctx.strokeRect(MAR-22,MAR-22,8*CEL+44,9*CEL+44);
+  ctx.strokeStyle='#5c3d1a';ctx.lineWidth=1;
+  for(let r=0;r<10;r++){ctx.beginPath();ctx.moveTo(MAR,MAR+r*CEL);ctx.lineTo(MAR+8*CEL,MAR+r*CEL);ctx.stroke();}
+  for(let c=0;c<9;c++){ctx.beginPath();ctx.moveTo(MAR+c*CEL,MAR);ctx.lineTo(MAR+c*CEL,MAR+9*CEL);ctx.stroke();}
+  ctx.fillStyle='rgba(80,160,220,0.12)';ctx.fillRect(MAR+1,MAR+4*CEL+2,8*CEL-2,CEL-4);
+  ctx.fillStyle='#2a5580';ctx.font='italic 13px serif';ctx.textAlign='center';
+  ctx.fillText('楚  河',MAR+2*CEL,MAR+4*CEL+32);ctx.fillText('漢  界',MAR+6*CEL,MAR+4*CEL+32);
+  ctx.strokeStyle='#5c3d1a';ctx.lineWidth=1.5;
+  for(const ln of DIAG_LINES){const s=b2c(ln[0].r,ln[0].c),e=b2c(ln[ln.length-1].r,ln[ln.length-1].c);ctx.beginPath();ctx.moveTo(s.x,s.y);ctx.lineTo(e.x,e.y);ctx.stroke();}
+
+  // ── Intersection coordinate labels ──────────────────────
+  ctx.font='bold 7.5px monospace';
+  ctx.textAlign='left';ctx.textBaseline='top';
+  for(let r=0;r<10;r++){
+    for(let c=0;c<9;c++){
+      const{x,y}=b2c(r,c);
+      const label='ABCDEFGHI'[c]+(10-r);
+      // Dark outline for legibility
+      ctx.fillStyle='rgba(80,50,10,0.85)';
+      ctx.fillText(label,x+2,y+2);
+      // Light text on top
+      ctx.fillStyle='rgba(255,230,150,0.75)';
+      ctx.fillText(label,x+2,y+2);
+    }
+  }
+  if(GS.lastMv){const{fr,fc,tr,tc}=GS.lastMv;ctx.fillStyle='rgba(255,255,180,0.22)';for(const[r,c]of[[fr,fc],[tr,tc]]){const{x,y}=b2c(r,c);ctx.beginPath();ctx.arc(x,y,24,0,2*Math.PI);ctx.fill();}}
+  if(GS.sel){const{x,y}=b2c(GS.sel.r,GS.sel.c);ctx.fillStyle='rgba(255,215,0,0.45)';ctx.beginPath();ctx.arc(x,y,26,0,2*Math.PI);ctx.fill();}
+  for(const[mr,mc]of GS.validMv){const{x,y}=b2c(mr,mc);if(GS.board[mr][mc]){ctx.strokeStyle='rgba(255,60,60,0.9)';ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,y,23,0,2*Math.PI);ctx.stroke();}else{ctx.fillStyle='rgba(0,210,100,0.75)';ctx.beginPath();ctx.arc(x,y,7,0,2*Math.PI);ctx.fill();}}
+  for(let r=0;r<10;r++)for(let c=0;c<9;c++){
+    const p=GS.board[r][c];if(!p)continue;
+    if(isAnim&&r===anim.tr&&c===anim.tc)continue;
+    const{x,y}=b2c(r,c);drawPiece(x,y,p,GS.sel?.r===r&&GS.sel?.c===c);
+  }
+  if(anim&&animT!==undefined){
+    const t=Math.min(animT,1),x=anim.sx+(anim.ex-anim.sx)*t,y=anim.sy+(anim.ey-anim.sy)*t;
+    if(t<1){ctx.fillStyle=anim.piece.side===CHO?'rgba(100,180,255,0.18)':'rgba(255,100,100,0.18)';
+      for(let i=1;i<=3;i++){const tt=Math.max(t-i*.1,0),tx=anim.sx+(anim.ex-anim.sx)*tt,ty=anim.sy+(anim.ey-anim.sy)*tt;ctx.beginPath();ctx.arc(tx,ty,22-i*4,0,2*Math.PI);ctx.fill();}}
+    drawPiece(x,y,anim.piece,false);
+  }
+  if(anim&&anim.parts.length){
+    anim.parts.forEach(p=>{ctx.globalAlpha=Math.max(p.life,0);ctx.fillStyle=`hsl(${p.hue},90%,60%)`;ctx.beginPath();ctx.arc(p.x,p.y,p.r*p.life,0,2*Math.PI);ctx.fill();});
+    ctx.globalAlpha=1;
+  }
+  for(const s of[CHO,HAN]){if(inCheck(GS.board,s)){const k=findKing(GS.board,s);if(k){const{x,y}=b2c(k.r,k.c),pulse=.6+.4*Math.sin(Date.now()/150);ctx.strokeStyle=`rgba(255,50,50,${pulse})`;ctx.lineWidth=4;ctx.beginPath();ctx.arc(x,y,26,0,2*Math.PI);ctx.stroke();if(!anim)setTimeout(()=>{if(GS&&!GS.gameOver)drawBoard();},100);}}}
+  ctx.fillStyle='#5c3d1a';ctx.font='bold 11px monospace';ctx.textAlign='center';ctx.textBaseline='middle';
+  for(let c=0;c<9;c++){const x=b2c(0,c).x;ctx.fillText('ABCDEFGHI'[c],x,MAR-28);ctx.fillText('ABCDEFGHI'[c],x,MAR+9*CEL+28);}
+  for(let r=0;r<10;r++){const y=b2c(r,0).y;ctx.fillText(10-r,MAR-28,y);ctx.fillText(10-r,MAR+8*CEL+28,y);}
+  updateUI();
+}
+
+function updateUI(){
+  if(!GS)return;
+  document.getElementById('cho-score').textContent=GS.scores.cho;
+  document.getElementById('han-score').textContent=GS.scores.han;
+  document.getElementById('lbl-cho').textContent=`🔵 ${GS.names.cho}`;
+  document.getElementById('lbl-han').textContent=`🔴 ${GS.names.han}`;
+  renderClock();
+  const td=document.getElementById('turn-disp');
+  if(GS.gameOver){td.textContent=t('gameOver');td.className='turn-disp turn-over';}
+  else if(GS.turn===CHO){td.textContent=`${GS.names.cho} (${t('short',CHO)})`;td.className='turn-disp turn-cho';}
+  else{td.textContent=`${GS.names.han} (${t('short',HAN)})`;td.className='turn-disp turn-han';}
+  const fmt=(arr,s)=>arr.length?arr.map(t=>PCH[s][t]).join(' '):'—';
+  document.getElementById('cap-cho').textContent=t('capBy',CHO)+fmt(GS.cap.cho,HAN);
+  document.getElementById('cap-han').textContent=t('capBy',HAN)+fmt(GS.cap.han,CHO);
+  const hel=document.getElementById('move-hist');
+  hel.innerHTML=GS.hist.length?GS.hist.slice().reverse().map(m=>`<div>${m}</div>`).join(''):`<div style="color:#555">${t('noMoves')}</div>`;
+}
+// The status line keeps each message as a function that builds its text, so a language change can redraw it.
+let STATUS=['',''];
+function setStatus(m,h){STATUS=[m,h];showStatus();}
+function showStatus(){
+  const text=x=>typeof x==='function'?x():(x||'');
+  document.getElementById('status-msg').textContent=text(STATUS[0]);
+  document.getElementById('hint-msg').textContent=text(STATUS[1]);
+}
+function toggleRules(){const p=document.getElementById('rules-panel'),t=document.getElementById('rules-tog');p.classList.toggle('show');t.textContent=p.classList.contains('show')?I18N[LANG].hideRules:I18N[LANG].showRules;}
+
+// ── Start: only the settings show until a game begins ───────────────────────────────────────────
+(()=>{
+  document.getElementById('top-sel').value=TOP;
+  document.getElementById('alert-sel').value=ALERT;
+  applyLang();
+})();
+</script>
+</body>
+</html>
+

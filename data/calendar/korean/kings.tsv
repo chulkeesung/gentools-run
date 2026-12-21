@@ -1,0 +1,99 @@
+# Korea: dynasties and kings for the CJK Year Calculation (동양연도계산기).
+# country<TAB>dynasty<TAB>king<TAB>from<TAB>to[<TAB>era of]   (AD years, both included; blank 'to' = still running)
+# 'era of' (optional): an era row's king, by his first spelling (광무 -> 고종), shown with the era and in a note
+#   (the rows' order is the list's, so an era follows its king)
+#   that turns its years into the king's (광무 3년 = 고종 36년).
+# A row with a blank king is the dynasty itself; its dynasty column lists every accepted spelling,
+# separated by |, the first being the one shown. King rows name their dynasty by that first spelling.
+# Every Hangul spelling is also accepted romanized syllable by syllable (세조 -> SEJO), as the original
+# program did; Hanja variants (shinjitai, simplified, Korean forms) are folded together by ReignTable.
+#
+# Rows: from kings_engine.cpp (genealogy_tool, 2007), Hanja added. The years of the 고려 and 조선 kings are
+#   now the official histories' (checked 2026-10-04 by tools/calendar/korean/check_kings.py): "from" is the
+#   king's 1년 (元年) - the year after he took the throne when the history writes a 즉위년 (세종 즉위년 1418,
+#   1년 1419), as most kings have - and "to" his last numbered year. 조선: 조선왕조실록; 고려: 고려사 세가.
+#   A second reign counted 後 is its own row "<king> 후": 충숙왕 後1년 = 1332, 충혜왕 後1년 = 1340.
+#   고려 순종 (1083) has only a 즉위년. The original's years were mostly the accession year (one year early).
+#   The original's 조선 "문구" (1861-1863) was the Japanese era 文久 filed under Joseon; it is now under 日本.
+# Since then: 신라, 고구려, 백제 and 발해 start in their founding year, as the 삼국사기 counts it (57, 37 and 18 BC,
+#   written -56, -36, -17; 발해 698), not AD 1 as the original (which had no years before AD 1); their kings are
+#   in early-kings.tsv and the eras of 고구려 and 발해 in eras.tsv. 대한제국's eras 건양 (1896, still 조선),
+#   광무 and 융희 are under both 조선 and 대한제국. 단기 (檀君紀元, used 1948-1961) counts from 2333 BC:
+#   단기 + Year Reigned 4281 = 1948. Source of these: Korean Wikipedia 한국의 연호.
+
+KR	신라|新羅|SILLA|SINRA		-56	935
+KR	고구려|高句麗|GOGURYEO		-36	668
+KR	백제|百濟|BAEKJE		-17	663
+KR	발해|渤海|BALHAE		698	926
+KR	고려|高麗|GORYEO|KORYO		918	1392
+KR	조선|朝鮮|JOSEON|CHOSON		1392	1910
+KR	고려	태조|太祖|TAEJO	918	943
+KR	고려	혜종|惠宗|HYEJONG	944	945
+KR	고려	정종|定宗|JEONGJONG	946	949
+KR	고려	정종|靖宗|JEONGJONG	1035	1046
+KR	고려	광종|光宗|GWANGJONG	950	975
+KR	고려	경종|景宗|GYEONGJONG	976	981
+KR	고려	성종|成宗|SEONGJONG	982	997
+KR	고려	목종|穆宗|MOKJONG	998	1009
+KR	고려	현종|顯宗|HYEONJONG	1010	1031
+KR	고려	덕종|德宗|DEOKJONG	1032	1034
+KR	고려	문종|文宗|MUNJONG	1047	1083
+KR	고려	순종|順宗|SUNJONG	1083	1083
+KR	고려	선종|宣宗|SEONJONG	1084	1094
+KR	고려	헌종|獻宗|HEONJONG	1095	1095
+KR	고려	숙종|肅宗|SUKJONG	1096	1105
+KR	고려	예종|睿宗|YEJONG	1106	1122
+KR	고려	인종|仁宗|INJONG	1123	1146
+KR	고려	의종|毅宗|UIJONG	1147	1170
+KR	고려	명종|明宗|MYEONGJONG	1171	1197
+KR	고려	신종|神宗|SINJONG	1198	1204
+KR	고려	희종|熙宗|HUIJONG	1205	1211
+KR	고려	강종|康宗|GANGJONG	1212	1213
+KR	고려	고종|高宗|GOJONG	1214	1259
+KR	고려	원종|元宗|WONJONG	1260	1274
+KR	고려	충렬왕|忠烈王|CHUNGRYEOLWANG	1275	1308
+KR	고려	충선왕|忠宣王|CHUNGSEONWANG	1309	1313
+KR	고려	충숙왕|忠肅王|CHUNGSUKWANG	1314	1330
+KR	고려	충숙왕 후|忠肅王 後	1332	1339
+KR	고려	충혜왕|忠惠王|CHUNGHYEWANG	1331	1332
+KR	고려	충혜왕 후|忠惠王 後	1340	1344
+KR	고려	충목왕|忠穆王|CHUNGMOKWANG	1345	1348
+KR	고려	충정왕|忠定王|CHUNGJEONGWANG	1349	1351
+KR	고려	공민왕|恭愍王|GONGMINWANG	1352	1374
+KR	고려	우왕|禑王|UWANG	1375	1388
+KR	고려	창왕|昌王|CHANGWANG	1389	1389
+KR	고려	공양왕|恭讓王|GONGYANGWANG	1389	1392
+KR	조선	태조|太祖|TAEJO	1392	1398
+KR	조선	정종|定宗|JEONGJONG	1399	1400
+KR	조선	태종|太宗|TAEJONG	1401	1418
+KR	조선	세종|世宗|SEJONG	1419	1450
+KR	조선	문종|文宗|MUNJONG	1451	1452
+KR	조선	단종|端宗|DANJONG	1453	1455
+KR	조선	세조|世祖|SEJO	1455	1468
+KR	조선	예종|睿宗|YEJONG	1469	1469
+KR	조선	성종|成宗|SEONGJONG	1470	1494
+KR	조선	연산군|燕山君|YEONSANGUN	1495	1506
+KR	조선	중종|中宗|JUNGJONG	1506	1544
+KR	조선	인종|仁宗|INJONG	1545	1545
+KR	조선	명종|明宗|MYEONGJONG	1546	1567
+KR	조선	선조|宣祖|SEONJO	1568	1608
+KR	조선	광해군|光海君|GWANGHAEGUN	1609	1623
+KR	조선	인조|仁祖|INJO	1623	1649
+KR	조선	효종|孝宗|HYOJONG	1650	1659
+KR	조선	현종|顯宗|HYEONJONG	1660	1674
+KR	조선	숙종|肅宗|SUKJONG	1675	1720
+KR	조선	경종|景宗|GYEONGJONG	1721	1724
+KR	조선	영조|英祖|YEONGJO	1725	1776
+KR	조선	정조|正祖|JEONGJO	1777	1800
+KR	조선	순조|純祖|SUNJO	1801	1834
+KR	조선	헌종|憲宗|HEONJONG	1835	1849
+KR	조선	철종|哲宗|CHEOLJONG	1850	1863
+KR	조선	고종|高宗|GOJONG	1864	1907
+KR	조선	건양|建陽|GEONYANG	1896	1897	고종
+KR	조선	광무|光武|GWANGMU	1897	1907	고종
+KR	조선	순종|純宗|SUNJONG	1908	1910
+KR	조선	융희|隆熙|YUNGHUI	1907	1910	순종
+KR	대한제국|大韓帝國|DAEHANJEGUK|대한|大韓|KOREANEMPIRE		1897	1910
+KR	대한제국	광무|光武|GWANGMU	1897	1907	고종
+KR	대한제국	융희|隆熙|YUNGHUI	1907	1910	순종
+KR	단기|檀紀|단군기원|檀君紀元|DANGI		-2332	

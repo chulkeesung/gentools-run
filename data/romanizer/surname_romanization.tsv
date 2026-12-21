@@ -1,0 +1,116 @@
+# Customary Roman spellings for common Korean surnames, used by
+# HangulRomanizer.romanizeName() instead of the pure algorithmic Revised
+# Romanization (RR) letters. Real-world Korean surname spelling has never
+# strictly followed RR - e.g. 김 is universally "Kim" in passports/English
+# usage, never the algorithmic "Gim"; 이 is "Lee" (or "Yi"), never "I"; 박 is
+# "Park", never "Bak"; 최 is "Choi", never "Choe"; 노 is "Roh", never "No".
+#
+# This is exactly what the original genealogy_tool's own help file (found
+# alongside roman_engine.cpp, 2007) says about its own output: "본 프로그램에
+# 사용되는 로마자는 한글 로마자 표준화의 모든 예외를 따르지는 않습니다...
+# 성의 표기는 따로 정한다" ("the romanization used by this program doesn't
+# follow every standard exception... surname spelling is defined separately")
+# - i.e. even that tool's authors knew surnames need their own table, they
+# just never shipped one (the source tree has no such file). This is that
+# table.
+#
+# Covers roughly the most common ~80 Korean surnames (single Hangul
+# syllable) plus known two-syllable compound surnames, by frequency. Not
+# exhaustive, and any individual/clan may use a different customary
+# spelling than the one listed here - that's why romanizeName() accepts an
+# extra override map / --roman-overrides file, same pattern as
+# surname_overrides.tsv on the Hanja->Hangul side.
+#
+# Format: <hangul-syllable(s)><TAB><customary-roman-spelling>
+김	Kim
+이	Lee
+박	Park
+최	Choi
+정	Jung
+강	Kang
+조	Cho
+윤	Yoon
+장	Jang
+임	Lim
+한	Han
+오	Oh
+서	Seo
+신	Shin
+권	Kwon
+황	Hwang
+안	Ahn
+송	Song
+전	Jeon
+홍	Hong
+유	Yoo
+고	Ko
+문	Moon
+양	Yang
+손	Son
+배	Bae
+백	Baek
+허	Heo
+남	Nam
+심	Shim
+노	Roh
+하	Ha
+곽	Kwak
+성	Sung
+차	Cha
+주	Joo
+우	Woo
+구	Koo
+나	Na
+민	Min
+진	Jin
+지	Ji
+엄	Uhm
+채	Chae
+원	Won
+천	Cheon
+방	Bang
+공	Kong
+현	Hyun
+함	Ham
+변	Byun
+염	Yeom
+여	Yeo
+추	Choo
+도	Do
+소	So
+석	Seok
+선	Sun
+설	Seol
+마	Ma
+길	Gil
+연	Yeon
+위	Wi
+표	Pyo
+명	Myung
+기	Ki
+반	Ban
+왕	Wang
+빈	Bin
+맹	Maeng
+피	Pi
+두	Doo
+경	Kyung
+증	Jeung
+편	Pyun
+어	Uh
+봉	Bong
+옥	Ok
+육	Yook
+# Traditional/pre-du-eum-beop-chik readings some clans register instead of the
+# modern form (see surname_overrides.tsv's own note about 柳/林 clan choice):
+류	Ryu
+림	Rim
+로	Ro
+# Known two-syllable compound surnames:
+남궁	Namgung
+황보	Hwangbo
+제갈	Jegal
+선우	Seonwoo
+사공	Sagong
+서문	Seomun
+독고	Dokgo

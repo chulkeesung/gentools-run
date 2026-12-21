@@ -1,0 +1,21 @@
+# Korea: era names (연호) of 고구려 and 발해, for the CJK Year Calculation (동양연도계산기).
+# country<TAB>dynasty<TAB>era<TAB>from<TAB>to   (same format as kings.tsv, whose dynasty rows these name)
+# Built by tools/calendar/chinese/build_eras.py from Chinese Wikipedia's 中国年号列表 - edit the script.
+#   Names: Korean reading, Hanja. An era whose end is not known has only its first year (延壽 451);
+#   eras with no known start (天統, 永康) or no known name (渤海 858-926) are left out.
+
+KR	고구려	영락|永樂	391	412
+KR	고구려	연수|延壽	451	451
+KR	고구려	건흥|建興	472	472
+KR	고구려	연가|延嘉	533	533
+KR	고구려	태화|太和	544	544
+KR	발해	인안|仁安	719	737
+KR	발해	대흥|大興	737	793
+KR	발해	보력|寶曆	774	774
+KR	발해	중흥|中興	794	794
+KR	발해	정력|正曆	795	807
+KR	발해	영덕|永德	808	811
+KR	발해	주작|朱雀	812	816
+KR	발해	태시|太始	817	817
+KR	발해	건흥|建興	818	830
+KR	발해	함화|咸和	831	857

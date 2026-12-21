@@ -1,0 +1,44 @@
+# China: dynasties and era names (年號) for the CJK Year Calculation (동양연도계산기).
+# country<TAB>dynasty<TAB>era<TAB>from<TAB>to   (same format as calendar/korean/kings.tsv)
+# Rows: Ming and Qing era names (年號; 天命/天聰 are Later Jin, kept under 淸), and 民國 from 1912.
+#   Year n of an era is from + n - 1; an era's first year is the year after the old emperor's death.
+#   Names are Traditional first, then Simplified where it differs (萬曆|万历), then Hangul and pinyin.
+#   崇禎紀元後: Joseon's count from 崇禎 1 (1628) after the Ming fell, used until 1910: 崇禎紀元後 46年 = 1673;
+#   再/三/四... + 干支 = that cycle year's 2nd/3rd/4th time from 1628 (再辛酉 = 1741, 三乙亥 = 1755).
+#   Every other era name (before 明, and rebels and local rulers) is in other-eras.tsv.
+
+CN	明|명|MING|MYEONG		1368	1644
+CN	明	洪武|홍무|HONGWU	1368	1398
+CN	明	建文|건문|JIANWEN	1399	1402
+CN	明	永樂|永乐|영락|YONGLE	1403	1424
+CN	明	洪熙|홍희|HONGXI	1425	1425
+CN	明	宣德|선덕|XUANDE	1426	1435
+CN	明	正統|正统|정통|ZHENGTONG	1436	1449
+CN	明	景泰|경태|JINGTAI	1450	1457
+CN	明	天順|天顺|천순|TIANSHUN	1457	1464
+CN	明	成化|성화|CHENGHUA	1465	1487
+CN	明	弘治|홍치|HONGZHI	1488	1505
+CN	明	正德|정덕|ZHENGDE	1506	1521
+CN	明	嘉靖|가정|JIAJING	1522	1566
+CN	明	隆慶|隆庆|융경|LONGQING	1567	1572
+CN	明	萬曆|万历|만력|WANLI	1573	1620
+CN	明	泰昌|태창|TAICHANG	1620	1620
+CN	明	天啓|天启|천계|TIANQI	1621	1627
+CN	明	崇禎|崇祯|숭정|CHONGZHEN	1628	1644
+CN	明	崇禎紀元後|崇祯纪元后|숭정기원후|崇禎後|崇祯后|숭정후|CHONGZHENJIYUANHOU	1628	1910
+CN	淸|清|청|QING|CHEONG		1616	1911
+CN	淸	天命|천명|TIANMING	1616	1626
+CN	淸	天聰|天聪|천총|TIANCONG	1627	1636
+CN	淸	崇德|숭덕|CHONGDE	1636	1643
+CN	淸	順治|顺治|순치|SHUNZHI	1644	1661
+CN	淸	康熙|강희|KANGXI	1662	1722
+CN	淸	雍正|옹정|YONGZHENG	1723	1735
+CN	淸	乾隆|건륭|QIANLONG	1736	1795
+CN	淸	嘉慶|嘉庆|가경|JIAQING	1796	1820
+CN	淸	道光|도광|DAOGUANG	1821	1850
+CN	淸	咸豐|咸丰|함풍|XIANFENG	1851	1861
+CN	淸	同治|동치|TONGZHI	1862	1874
+CN	淸	光緒|光绪|광서|GUANGXU	1875	1908
+CN	淸	宣統|宣统|선통|XUANTONG	1909	1911
+CN	中華民國|中华民国|중화민국|ROC|ZHONGHUAMINGUO		1912	
+CN	中華民國	民國|民国|민국|MINGUO	1912	

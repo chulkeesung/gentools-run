@@ -1,0 +1,16 @@
+# Curated corrections for the first Hanja of a name (ConversionMode.NAME).
+#
+# These exist only for characters whose customary surname/given-name reading
+# is NOT what HanjaDictionary.baseReading()+DueumBeopchik would produce - i.e.
+# genuine lexical ambiguity (e.g. 金 "gold" vs 金 the surname Kim), not the
+# regular initial-sound-rule pattern (which DueumBeopchik already handles for
+# characters like 李/柳/林/羅/盧/女/呂).
+#
+# Format: <hanja-char><TAB><hangul-reading>   (# comments and blank lines ignored)
+#
+# Extend this file for clan- or generation-name-specific conventions your
+# own Jokbo uses; it is read from the classpath at startup, and Main also
+# accepts an additional --overrides <file> to layer on ad-hoc corrections
+# without rebuilding the jar.
+金	김
+沈	심

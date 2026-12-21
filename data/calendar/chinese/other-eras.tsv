@@ -1,0 +1,1312 @@
+# China: every era name (年號) of Chinese Wikipedia's 中国年号列表 not in eras.tsv, for the CJK Year Calculation.
+# country<TAB>dynasty<TAB>era<TAB>from<TAB>to   (same format as calendar/korean/kings.tsv)
+# Built by tools/calendar/chinese/build_eras.py - edit the script, not this file.
+#   Names: Traditional, Simplified where it differs, Korean reading, pinyin; dynasties also as Korean records
+#   write them (前漢 = 西漢, 宋 = 北宋/南宋). Rebels' and local rulers' eras are under the ruler's name.
+#   An era's 元年 is the year its start is written in; years before AD 1 are astronomical (140 BC = -139).
+#   Left out: eras with no known start, eras borrowed from another state (grey rows); 高句麗 and 渤海 are in
+#   korean/eras.tsv. An era whose end is not known has only its first year.
+
+CN	西漢|西汉|서한|XIHAN|前漢|前汉|전한|QIANHAN|漢|汉|한|HAN		-205	8
+CN	西漢	建元|건원|JIANYUAN	-139	-134
+CN	西漢	元光|원광|YUANGUANG	-133	-128
+CN	西漢	元朔|원삭|YUANSHUO	-127	-122
+CN	西漢	元狩|원수|YUANSHOU	-121	-116
+CN	西漢	元鼎|원정|YUANDING	-115	-110
+CN	西漢	元封|원봉|YUANFENG	-109	-103
+CN	西漢	太初|태초|TAICHU	-103	-100
+CN	西漢	天漢|天汉|천한|TIANHAN	-99	-96
+CN	西漢	太始|태시|TAISHI	-95	-92
+CN	西漢	征和|정화|ZHENGHE	-91	-88
+CN	西漢	後元|后元|후원|HOUYUAN	-87	-86
+CN	西漢	始元|시원|SHIYUAN	-85	-79
+CN	西漢	元鳳|元凤|원봉|YUANFENG	-79	-74
+CN	西漢	元平|원평|YUANPING	-73	-73
+CN	西漢	本始|본시|BENSHI	-72	-69
+CN	西漢	地節|地节|지절|DEJIE	-68	-65
+CN	西漢	元康|원강|YUANKANG	-64	-60
+CN	西漢	神爵|신작|SHENJUE	-60	-57
+CN	西漢	五鳳|五凤|오봉|WUFENG	-56	-53
+CN	西漢	甘露|감로|GANLU	-52	-49
+CN	西漢	黃龍|黄龙|황룡|HUANGLONG	-48	-48
+CN	西漢	初元|초원|CHUYUAN	-47	-43
+CN	西漢	永光|영광|YONGGUANG	-42	-38
+CN	西漢	建昭|건소|JIANZHAO	-37	-33
+CN	西漢	竟寧|竟宁|경녕|JINGNING	-32	-32
+CN	西漢	建始|건시|JIANSHI	-31	-27
+CN	西漢	河平|하평|HEPING	-27	-24
+CN	西漢	陽朔|阳朔|양삭|YANGSHUO	-23	-20
+CN	西漢	鴻嘉|鸿嘉|홍가|HONGJIA	-19	-16
+CN	西漢	永始|영시|YONGSHI	-15	-12
+CN	西漢	元延|원연|YUANYAN	-11	-8
+CN	西漢	綏和|绥和|수화|SUIHE	-7	-6
+CN	西漢	建平|건평|JIANPING	-5	-2
+CN	西漢	太初元將|太初元将|태초원장|TAICHUYUANJIANG	-4	-4
+CN	西漢	元壽|元寿|원수|YUANSHOU	-1	0
+CN	西漢	元始|원시|YUANSHI	1	5
+CN	西漢	居攝|居摄|거섭|JUSHE	6	8
+CN	西漢	初始|초시|CHUSHI	8	8
+CN	新|신|XIN		9	23
+CN	新	始建國|始建国|시건국|SHIJIANGUO	9	13
+CN	新	天鳳|天凤|천봉|TIANFENG	14	19
+CN	新	地皇|지황|DEHUANG	20	23
+CN	更始|경시|GENGSHI		23	25
+CN	更始	更始|경시|GENGSHI	23	25
+CN	隗囂|隗嚣|외효|WEIXIAO		23	23
+CN	隗囂	復漢|复汉|복한|FUHAN	23	23
+CN	公孫述|公孙述|공손술|GONGSUNSHU		25	36
+CN	公孫述	龍興|龙兴|용흥|LONGXING	25	36
+CN	劉盆子|刘盆子|유분자|LIUPENZI		25	27
+CN	劉盆子	建世|건세|JIANSHI	25	27
+CN	東漢|东汉|동한|DONGHAN|後漢|后汉|후한|HOUHAN|漢|汉|한|HAN		25	220
+CN	東漢	建武|건무|JIANWU	25	56
+CN	東漢	建武中元|건무중원|JIANWUZHONGYUAN	56	57
+CN	東漢	永平|영평|YONGPING	58	75
+CN	東漢	建初|건초|JIANCHU	76	84
+CN	東漢	元和|원화|YUANHE	84	87
+CN	東漢	章和|장화|ZHANGHE	87	88
+CN	東漢	永元|영원|YONGYUAN	89	105
+CN	東漢	元興|元兴|원흥|YUANXING	105	105
+CN	東漢	延平|연평|YANPING	106	106
+CN	東漢	永初|영초|YONGCHU	107	113
+CN	東漢	元初|원초|YUANCHU	114	120
+CN	東漢	永寧|永宁|영녕|YONGNING	120	121
+CN	東漢	建光|건광|JIANGUANG	121	122
+CN	東漢	延光|연광|YANGUANG	122	125
+CN	東漢	永建|영건|YONGJIAN	126	132
+CN	東漢	陽嘉|阳嘉|양가|YANGJIA	132	135
+CN	東漢	永和|영화|YONGHE	136	141
+CN	東漢	漢安|汉安|한안|HANAN	142	144
+CN	東漢	建康|건강|JIANKANG	144	144
+CN	東漢	永嘉|영가|YONGJIA	145	145
+CN	東漢	本初|본초|BENCHU	146	146
+CN	東漢	建和|건화|JIANHE	147	149
+CN	東漢	和平|화평|HEPING	150	150
+CN	東漢	元嘉|원가|YUANJIA	151	153
+CN	東漢	永興|永兴|영흥|YONGXING	153	154
+CN	東漢	永壽|永寿|영수|YONGSHOU	155	158
+CN	東漢	延熹|연희|YANXI	158	167
+CN	東漢	永康|영강|YONGKANG	167	167
+CN	東漢	建寧|建宁|건녕|JIANNING	168	172
+CN	東漢	熹平|희평|XIPING	172	178
+CN	東漢	光和|광화|GUANGHE	178	184
+CN	東漢	中平|중평|ZHONGPING	184	189
+CN	東漢	光熹|광희|GUANGXI	189	189
+CN	東漢	昭寧|昭宁|소녕|ZHAONING	189	189
+CN	東漢	永漢|永汉|영한|YONGHAN	189	189
+CN	東漢	初平|초평|CHUPING	190	193
+CN	東漢	興平|兴平|흥평|XINGPING	194	195
+CN	東漢	建安|건안|JIANAN	196	220
+CN	東漢	延康|연강|YANKANG	220	220
+CN	曹魏|조위|CAOWEI|魏|위|WEI		220	265
+CN	曹魏	黃初|黄初|황초|HUANGCHU	220	226
+CN	曹魏	太和|태화|TAIHE	227	233
+CN	曹魏	青龍|青龙|청룡|QINGLONG	233	237
+CN	曹魏	景初|경초|JINGCHU	237	239
+CN	曹魏	正始|정시|ZHENGSHI	240	249
+CN	曹魏	嘉平|가평|JIAPING	249	254
+CN	曹魏	正元|정원|ZHENGYUAN	254	256
+CN	曹魏	甘露|감로|GANLU	256	260
+CN	曹魏	景元|경원|JINGYUAN	260	264
+CN	曹魏	咸熙|함희|XIANXI	264	265
+CN	公孫淵|公孙渊|공손연|GONGSUNYUAN		237	238
+CN	公孫淵	紹漢|绍汉|소한|SHAOHAN	237	238
+CN	蜀漢|蜀汉|촉한|SHUHAN|蜀|촉|SHU		221	263
+CN	蜀漢	章武|장무|ZHANGWU	221	223
+CN	蜀漢	建興|建兴|건흥|JIANXING	223	237
+CN	蜀漢	延熙|연희|YANXI	238	257
+CN	蜀漢	景耀|경요|JINGYAO	258	263
+CN	蜀漢	炎興|炎兴|염흥|YANXING	263	263
+CN	孫吳|孙吴|손오|SUNWU|吳|吴|오|WU		222	280
+CN	孫吳	黃武|黄武|황무|HUANGWU	222	229
+CN	孫吳	黃龍|黄龙|황룡|HUANGLONG	229	231
+CN	孫吳	嘉禾|가화|JIAHE	232	238
+CN	孫吳	赤烏|赤乌|적오|CHIWU	238	251
+CN	孫吳	太元|태원|TAIYUAN	251	252
+CN	孫吳	神鳳|神凤|신봉|SHENFENG	252	252
+CN	孫吳	建興|建兴|건흥|JIANXING	252	253
+CN	孫吳	五鳳|五凤|오봉|WUFENG	254	256
+CN	孫吳	太平|태평|TAIPING	256	258
+CN	孫吳	永安|영안|YONGAN	258	264
+CN	孫吳	元興|元兴|원흥|YUANXING	264	265
+CN	孫吳	甘露|감로|GANLU	265	266
+CN	孫吳	寶鼎|宝鼎|보정|BAODING	266	269
+CN	孫吳	建衡|건형|JIANHENG	269	271
+CN	孫吳	鳳凰|凤凰|봉황|FENGHUANG	272	274
+CN	孫吳	天冊|天册|천책|TIANCE	275	276
+CN	孫吳	天璽|天玺|천새|TIANXI	276	276
+CN	孫吳	天紀|天纪|천기|TIANJI	277	280
+CN	西晉|西晋|서진|XIJIN|晉|晋|진|JIN		265	317
+CN	西晉	泰始|태시|TAISHI	265	274
+CN	西晉	咸寧|咸宁|함녕|XIANNING	275	280
+CN	西晉	太康|태강|TAIKANG	280	289
+CN	西晉	太熙|태희|TAIXI	290	290
+CN	西晉	永熙|영희|YONGXI	290	290
+CN	西晉	永平|영평|YONGPING	291	291
+CN	西晉	元康|원강|YUANKANG	291	299
+CN	西晉	永康|영강|YONGKANG	300	301
+CN	西晉	永寧|永宁|영녕|YONGNING	301	302
+CN	西晉	太安|태안|TAIAN	302	304
+CN	西晉	永安|영안|YONGAN	304	304
+CN	西晉	建武|건무|JIANWU	304	304
+CN	西晉	永興|永兴|영흥|YONGXING	304	306
+CN	西晉	光熙|광희|GUANGXI	306	306
+CN	西晉	永嘉|영가|YONGJIA	307	313
+CN	西晉	建興|建兴|건흥|JIANXING	313	317
+CN	趙廞|赵廞|조흠|ZHAOXIN		300	301
+CN	趙廞	太平|태평|TAIPING	300	301
+CN	司馬倫|司马伦|사마륜|SIMALUN		301	301
+CN	司馬倫	建始|건시|JIANSHI	301	301
+CN	東晉|东晋|동진|DONGJIN|晉|晋|진|JIN		317	420
+CN	東晉	建武|건무|JIANWU	317	318
+CN	東晉	大興|大兴|대흥|DAXING	318	321
+CN	東晉	永昌|영창|YONGCHANG	322	323
+CN	東晉	太寧|太宁|태녕|TAINING	323	326
+CN	東晉	咸和|함화|XIANHE	326	334
+CN	東晉	咸康|함강|XIANKANG	335	342
+CN	東晉	建元|건원|JIANYUAN	343	344
+CN	東晉	永和|영화|YONGHE	345	356
+CN	東晉	升平|승평|SHENGPING	357	361
+CN	東晉	隆和|융화|LONGHE	362	363
+CN	東晉	興寧|兴宁|흥녕|XINGNING	363	365
+CN	東晉	太和|태화|TAIHE	366	371
+CN	東晉	咸安|함안|XIANAN	371	372
+CN	東晉	寧康|宁康|영강|NINGKANG	373	375
+CN	東晉	太元|태원|TAIYUAN	376	396
+CN	東晉	隆安|융안|LONGAN	397	402
+CN	東晉	元興|元兴|원흥|YUANXING	402	404
+CN	東晉	大亨|대형|DAHENG	402	403
+CN	東晉	義熙|义熙|의희|YIXI	405	418
+CN	東晉	元熙|원희|YUANXI	419	420
+CN	司馬保|司马保|사마보|SIMABAO		319	320
+CN	司馬保	建康|건강|JIANKANG	319	320
+CN	桓玄|환현|HUANXUAN		403	404
+CN	桓玄	永始|영시|YONGSHI	403	404
+CN	桓謙|桓谦|환겸|HUANQIAN		404	405
+CN	桓謙	天康|천강|TIANKANG	404	405
+CN	漢趙|汉赵|한조|HANZHAO		304	329
+CN	漢趙	元熙|원희|YUANXI	304	308
+CN	漢趙	永鳳|永凤|영봉|YONGFENG	308	309
+CN	漢趙	河瑞|하서|HERUI	309	310
+CN	漢趙	光興|光兴|광흥|GUANGXING	310	311
+CN	漢趙	嘉平|가평|JIAPING	311	315
+CN	漢趙	建元|건원|JIANYUAN	315	316
+CN	漢趙	麟嘉|인가|LINJIA	316	318
+CN	漢趙	漢昌|汉昌|한창|HANCHANG	318	318
+CN	漢趙	光初|광초|GUANGCHU	318	329
+CN	句渠知|구거지|JUQUZHI		320	320
+CN	句渠知	平趙|平赵|평조|PINGZHAO	320	320
+CN	成漢|成汉|성한|CHENGHAN		303	347
+CN	成漢	建初|건초|JIANCHU	303	304
+CN	成漢	建興|建兴|건흥|JIANXING	304	306
+CN	成漢	晏平|안평|YANPING	306	310
+CN	成漢	玉衡|옥형|YUHENG	311	334
+CN	成漢	玉恆|玉恒|옥항|YUHENG	335	338
+CN	成漢	漢興|汉兴|한흥|HANXING	338	343
+CN	成漢	太和|태화|TAIHE	344	346
+CN	成漢	嘉寧|嘉宁|가녕|JIANING	346	347
+CN	前涼|前凉|전량|QIANLIANG		354	355
+CN	前涼	和平|화평|HEPING	354	355
+CN	張大豫|张大豫|장대예|ZHANGDAYU		386	387
+CN	張大豫	鳳凰|凤凰|봉황|FENGHUANG	386	387
+CN	後趙|后赵|후조|HOUZHAO		328	350
+CN	後趙	太和|태화|TAIHE	328	330
+CN	後趙	建平|건평|JIANPING	330	333
+CN	後趙	延熙|연희|YANXI	334	334
+CN	後趙	建武|건무|JIANWU	335	348
+CN	後趙	太寧|太宁|태녕|TAINING	349	349
+CN	後趙	青龍|青龙|청룡|QINGLONG	350	350
+CN	冉魏|염위|RANWEI		350	352
+CN	冉魏	永興|永兴|영흥|YONGXING	350	352
+CN	侯子光|후자광|HOUZIGUANG		337	337
+CN	侯子光	龍興|龙兴|용흥|LONGXING	337	337
+CN	石祗|석지|SHIZHI		350	351
+CN	石祗	永寧|永宁|영녕|YONGNING	350	351
+CN	代|대|DAI		338	376
+CN	代	建國|建国|건국|JIANGUO	338	376
+CN	前燕|전연|QIANYAN		352	370
+CN	前燕	元璽|元玺|원새|YUANXI	352	357
+CN	前燕	光壽|光寿|광수|GUANGSHOU	357	360
+CN	前燕	建熙|건희|JIANXI	360	370
+CN	前秦|전진|QIANQIN		351	394
+CN	前秦	皇始|황시|HUANGSHI	351	355
+CN	前秦	壽光|寿光|수광|SHOUGUANG	355	357
+CN	前秦	永興|永兴|영흥|YONGXING	357	359
+CN	前秦	甘露|감로|GANLU	359	364
+CN	前秦	建元|건원|JIANYUAN	365	385
+CN	前秦	太安|태안|TAIAN	385	386
+CN	前秦	太初|태초|TAICHU	386	394
+CN	前秦	延初|연초|YANCHU	394	394
+CN	張琚|张琚|장거|ZHANGJU		352	352
+CN	張琚	建昌|건창|JIANCHANG	352	352
+CN	張育|张育|장육|ZHANGYU		374	374
+CN	張育	黑龍|黑龙|흑룡|HEILONG	374	374
+CN	竇衝|窦冲|두충|DOUCHONG		393	394
+CN	竇衝	元光|원광|YUANGUANG	393	394
+CN	後秦|后秦|후진|HOUQIN		384	417
+CN	後秦	白雀|백작|BAIQUE	384	386
+CN	後秦	建初|건초|JIANCHU	386	394
+CN	後秦	皇初|황초|HUANGCHU	394	399
+CN	後秦	弘始|홍시|HONGSHI	399	416
+CN	後秦	永和|영화|YONGHE	416	417
+CN	後燕|后燕|후연|HOUYAN		384	407
+CN	後燕	燕元|연원|YANYUAN	384	386
+CN	後燕	建興|建兴|건흥|JIANXING	386	396
+CN	後燕	永康|영강|YONGKANG	396	398
+CN	後燕	建平|건평|JIANPING	398	398
+CN	後燕	長樂|长乐|장락|CHANGLE	399	401
+CN	後燕	光始|광시|GUANGSHI	401	406
+CN	後燕	建始|건시|JIANSHI	407	407
+CN	翟遼|翟辽|적료|ZHAILIAO		388	391
+CN	翟遼	建光|건광|JIANGUANG	388	391
+CN	翟釗|翟钊|적소|ZHAIZHAO		391	392
+CN	翟釗	定鼎|정정|DINGDING	391	392
+CN	慕容詳|慕容详|모용상|MURONGXIANG		397	397
+CN	慕容詳	建始|건시|JIANSHI	397	397
+CN	慕容麟|모용린|MURONGLIN		397	397
+CN	慕容麟	延平|연평|YANPING	397	397
+CN	蘭汗|兰汗|난한|LANHAN		398	398
+CN	蘭汗	青龍|青龙|청룡|QINGLONG	398	398
+CN	西燕|서연|XIYAN		384	394
+CN	西燕	燕興|燕兴|연흥|YANXING	384	384
+CN	西燕	更始|경시|GENGSHI	385	386
+CN	西燕	昌平|창평|CHANGPING	386	386
+CN	西燕	建明|건명|JIANMING	386	386
+CN	西燕	建平|건평|JIANPING	386	386
+CN	西燕	建武|건무|JIANWU	386	386
+CN	西燕	中興|中兴|중흥|ZHONGXING	386	394
+CN	西秦|서진|XIQIN		385	431
+CN	西秦	建義|建义|건의|JIANYI	385	388
+CN	西秦	太初|태초|TAICHU	388	400
+CN	西秦	更始|경시|GENGSHI	409	412
+CN	西秦	永康|영강|YONGKANG	412	419
+CN	西秦	建弘|건홍|JIANHONG	420	428
+CN	西秦	永弘|영홍|YONGHONG	428	431
+CN	後涼|后凉|후량|HOULIANG		386	403
+CN	後涼	太安|태안|TAIAN	386	389
+CN	後涼	麟嘉|인가|LINJIA	389	396
+CN	後涼	龍飛|龙飞|용비|LONGFEI	396	399
+CN	後涼	咸寧|咸宁|함녕|XIANNING	399	401
+CN	後涼	神鼎|신정|SHENDING	401	403
+CN	南涼|南凉|남량|NANLIANG		397	414
+CN	南涼	太初|태초|TAICHU	397	399
+CN	南涼	建和|건화|JIANHE	400	402
+CN	南涼	弘昌|홍창|HONGCHANG	402	404
+CN	南涼	嘉平|가평|JIAPING	408	414
+CN	南燕|남연|NANYAN		400	410
+CN	南燕	建平|건평|JIANPING	400	405
+CN	南燕	太上|태상|TAISHANG	405	410
+CN	王始|왕시|WANGSHI		403	403
+CN	王始	太平|태평|TAIPING	403	403
+CN	西涼|西凉|서량|XILIANG		400	421
+CN	西涼	庚子|경자|GENGZI	400	404
+CN	西涼	建初|건초|JIANCHU	405	417
+CN	西涼	嘉興|嘉兴|가흥|JIAXING	417	420
+CN	西涼	永建|영건|YONGJIAN	420	421
+CN	李寶|李宝|이보|LIBAO		423	442
+CN	李寶	龍興|龙兴|용흥|LONGXING	423	442
+CN	夏|하|XIA|胡夏|호하|HUXIA|赫連夏|혁련하|HELIANXIA		407	431
+CN	夏	龍昇|龙昇|용승|LONGSHENG	407	413
+CN	夏	鳳翔|凤翔|봉상|FENGXIANG	413	418
+CN	夏	昌武|창무|CHANGWU	418	419
+CN	夏	真興|真兴|진흥|ZHENXING	419	425
+CN	夏	承光|승광|CHENGGUANG	425	428
+CN	夏	勝光|胜光|승광|SHENGGUANG	428	431
+CN	北燕|북연|BEIYAN		407	436
+CN	北燕	正始|정시|ZHENGSHI	407	409
+CN	北燕	太平|태평|TAIPING	409	430
+CN	北燕	太興|太兴|태흥|TAIXING	431	436
+CN	北涼|北凉|북량|BEILIANG		397	439
+CN	北涼	神璽|神玺|신새|SHENXI	397	399
+CN	北涼	天璽|天玺|천새|TIANXI	399	401
+CN	北涼	永安|영안|YONGAN	401	412
+CN	北涼	玄始|현시|XUANSHI	412	427
+CN	北涼	承玄|승현|CHENGXUAN	428	430
+CN	北涼	義和|义和|의화|YIHE	431	433
+CN	北涼	承和|승화|CHENGHE	433	437
+CN	北涼	建平|건평|JIANPING	437	439
+CN	沮渠無諱|沮渠无讳|저거무휘|JUQUWUHUI		443	460
+CN	沮渠無諱	承平|승평|CHENGPING	443	460
+CN	劉宋|刘宋|유송|LIUSONG|南朝宋|남조송|NANCHAOSONG		420	479
+CN	劉宋	永初|영초|YONGCHU	420	422
+CN	劉宋	景平|경평|JINGPING	423	424
+CN	劉宋	元嘉|원가|YUANJIA	424	453
+CN	劉宋	孝建|효건|XIAOJIAN	454	456
+CN	劉宋	大明|대명|DAMING	457	464
+CN	劉宋	永光|영광|YONGGUANG	465	465
+CN	劉宋	景和|경화|JINGHE	465	465
+CN	劉宋	泰始|태시|TAISHI	465	471
+CN	劉宋	泰豫|태예|TAIYU	472	472
+CN	劉宋	元徽|원휘|YUANHUI	473	477
+CN	劉宋	昇明|승명|SHENGMING	477	479
+CN	程道養|程道养|정도양|CHENGDAOYANG		432	437
+CN	程道養	泰始|태시|TAISHI	432	437
+CN	楊難當|杨难当|양난당|YANGNANDANG		436	442
+CN	楊難當	建義|建义|건의|JIANYI	436	442
+CN	劉劭|刘劭|유소|LIUSHAO		453	453
+CN	劉劭	太初|태초|TAICHU	453	453
+CN	魯爽|鲁爽|노상|LUSHUANG		454	454
+CN	魯爽	建平|건평|JIANPING	454	454
+CN	劉渾|刘浑|유혼|LIUHUN		455	455
+CN	劉渾	永光|영광|YONGGUANG	455	455
+CN	劉子勛|刘子勋|유자훈|LIUZIXUN		466	466
+CN	劉子勛	義嘉|义嘉|의가|YIJIA	466	466
+CN	南齊|南齐|남제|NANQI|南朝齊|南朝齐|남조제|NANCHAOQI		479	502
+CN	南齊	建元|건원|JIANYUAN	479	482
+CN	南齊	永明|영명|YONGMING	483	493
+CN	南齊	隆昌|융창|LONGCHANG	494	494
+CN	南齊	延興|延兴|연흥|YANXING	494	494
+CN	南齊	建武|건무|JIANWU	494	498
+CN	南齊	永泰|영태|YONGTAI	498	498
+CN	南齊	永元|영원|YONGYUAN	499	501
+CN	南齊	中興|中兴|중흥|ZHONGXING	501	502
+CN	唐㝢之|당우지|TANGYUZHI		486	486
+CN	唐㝢之	興平|兴平|흥평|XINGPING	486	486
+CN	雍道晞|옹도희|YONGDAOXI		500	500
+CN	雍道晞	建義|建义|건의|JIANYI	500	500
+CN	南梁|남량|NANLIANG|南朝梁|남조량|NANCHAOLIANG		502	557
+CN	南梁	天監|天监|천감|TIANJIAN	502	519
+CN	南梁	普通|보통|PUTONG	520	527
+CN	南梁	大通|대통|DATONG	527	529
+CN	南梁	中大通|중대통|ZHONGDATONG	529	534
+CN	南梁	大同|대동|DATONG	535	546
+CN	南梁	中大同|중대동|ZHONGDATONG	546	547
+CN	南梁	太清|태청|TAIQING	547	549
+CN	南梁	大寶|大宝|대보|DABAO	550	551
+CN	南梁	天正|천정|TIANZHENG	551	551
+CN	南梁	承聖|承圣|승성|CHENGSHENG	552	555
+CN	南梁	天成|천성|TIANCHENG	555	555
+CN	南梁	紹泰|绍泰|소태|SHAOTAI	555	556
+CN	南梁	太平|태평|TAIPING	556	557
+CN	鮮于琛|鲜于琛|선우침|XIANYUCHEN		535	535
+CN	鮮于琛	上願|上愿|상원|SHANGYUAN	535	535
+CN	劉敬躬|刘敬躬|유경궁|LIUJINGGONG		542	542
+CN	劉敬躬	永漢|永汉|영한|YONGHAN	542	542
+CN	李賁|李贲|이분|LIBI		544	548
+CN	李賁	天德|천덕|TIANDE	544	548
+CN	蕭正德|萧正德|소정덕|XIAOZHENGDE		548	549
+CN	蕭正德	正平|정평|ZHENGPING	548	549
+CN	侯景|후경|HOUJING		551	552
+CN	侯景	太始|태시|TAISHI	551	552
+CN	蕭紀|萧纪|소기|XIAOJI		552	553
+CN	蕭紀	天正|천정|TIANZHENG	552	553
+CN	蕭莊|萧庄|소장|XIAOZHUANG		558	560
+CN	蕭莊	天啟|天启|천계|TIANQI	558	560
+CN	西梁|서량|XILIANG		555	587
+CN	西梁	大定|대정|DADING	555	562
+CN	西梁	天保|천보|TIANBAO	562	585
+CN	西梁	廣運|广运|광운|GUANGYUN	586	587
+CN	陳|陈|진|CHEN|南朝陳|南朝陈|남조진|NANCHAOCHEN		557	589
+CN	陳	永定|영정|YONGDING	557	559
+CN	陳	天嘉|천가|TIANJIA	560	566
+CN	陳	天康|천강|TIANKANG	566	566
+CN	陳	光大|광대|GUANGDA	567	568
+CN	陳	太建|태건|TAIJIAN	569	582
+CN	陳	至德|지덕|ZHIDE	583	586
+CN	陳	禎明|祯明|정명|ZHENMING	587	589
+CN	北魏|북위|BEIWEI		386	534
+CN	北魏	登國|登国|등국|DENGGUO	386	396
+CN	北魏	皇始|황시|HUANGSHI	396	398
+CN	北魏	天興|天兴|천흥|TIANXING	398	404
+CN	北魏	天賜|天赐|천사|TIANCI	404	409
+CN	北魏	永興|永兴|영흥|YONGXING	409	413
+CN	北魏	神瑞|신서|SHENRUI	414	416
+CN	北魏	泰常|태상|TAICHANG	416	423
+CN	北魏	始光|시광|SHIGUANG	424	428
+CN	北魏	神䴥|SHENJIA	428	431
+CN	北魏	延和|연화|YANHE	432	435
+CN	北魏	太延|태연|TAIYAN	435	440
+CN	北魏	太平真君|태평진군|TAIPINGZHENJUN	440	451
+CN	北魏	正平|정평|ZHENGPING	451	452
+CN	北魏	承平|승평|CHENGPING	452	452
+CN	北魏	興安|兴安|흥안|XINGAN	452	454
+CN	北魏	興光|兴光|흥광|XINGGUANG	454	455
+CN	北魏	太安|태안|TAIAN	455	459
+CN	北魏	和平|화평|HEPING	460	465
+CN	北魏	天安|천안|TIANAN	466	467
+CN	北魏	皇興|皇兴|황흥|HUANGXING	467	471
+CN	北魏	延興|延兴|연흥|YANXING	471	476
+CN	北魏	承明|승명|CHENGMING	476	476
+CN	北魏	太和|태화|TAIHE	477	499
+CN	北魏	景明|경명|JINGMING	500	504
+CN	北魏	正始|정시|ZHENGSHI	504	508
+CN	北魏	永平|영평|YONGPING	508	512
+CN	北魏	延昌|연창|YANCHANG	512	515
+CN	北魏	熙平|희평|XIPING	516	518
+CN	北魏	神龜|神龟|신귀|SHENGUI	518	520
+CN	北魏	正光|정광|ZHENGGUANG	520	525
+CN	北魏	孝昌|효창|XIAOCHANG	525	528
+CN	北魏	武泰|무태|WUTAI	528	528
+CN	北魏	建義|建义|건의|JIANYI	528	528
+CN	北魏	永安|영안|YONGAN	528	530
+CN	北魏	建明|건명|JIANMING	530	531
+CN	北魏	普泰|보태|PUTAI	531	531
+CN	北魏	中興|中兴|중흥|ZHONGXING	531	532
+CN	北魏	太昌|태창|TAICHANG	532	532
+CN	北魏	永興|永兴|영흥|YONGXING	532	532
+CN	北魏	永熙|영희|YONGXI	532	534
+CN	司馬小君|司马小君|사마소군|SIMAXIAOJUN		471	471
+CN	司馬小君	聖君|圣君|성군|SHENGJUN	471	471
+CN	陳瞻|陈瞻|진첨|CHENZHAN		506	506
+CN	陳瞻	聖明|圣明|성명|SHENGMING	506	506
+CN	元愉|원유|YUANYU		508	508
+CN	元愉	建平|건평|JIANPING	508	508
+CN	法慶|法庆|법경|FAQING		515	515
+CN	法慶	大乘|대승|DACHENG	515	515
+CN	莫折念生|막절념생|MOZHENIANSHENG		524	527
+CN	莫折念生	天建|천건|TIANJIAN	524	527
+CN	元法僧|원법승|YUANFASENG		525	525
+CN	元法僧	天啟|天启|천계|TIANQI	525	525
+CN	劉蠡升|刘蠡升|유려승|LIULISHENG		525	535
+CN	劉蠡升	神嘉|신가|SHENJIA	525	535
+CN	鮮于修禮|鲜于修礼|선우수례|XIANYUXIULI		526	526
+CN	鮮于修禮	魯興|鲁兴|노흥|LUXING	526	526
+CN	葛榮|葛荣|갈영|GERONG		526	528
+CN	葛榮	廣安|广安|광안|GUANGAN	526	528
+CN	蕭寶夤|萧宝夤|소보인|XIAOBAOYIN		527	528
+CN	蕭寶夤	隆緒|隆绪|LONGXU	527	528
+CN	邢杲|형고|XINGGAO		528	529
+CN	邢杲	天統|天统|천통|TIANTONG	528	529
+CN	万俟醜奴|万俟丑奴|만사추노|WANQICHOUNU		528	530
+CN	万俟醜奴	神獸|神兽|신수|SHENSHOU	528	530
+CN	元顥|元颢|원호|YUANHAO		529	529
+CN	元顥	孝基|효기|XIAOJI	529	529
+CN	元顥	建武|건무|JIANWU	529	529
+CN	元悅|元悦|원열|YUANYUE		530	532
+CN	元悅	更興|更兴|경흥|GENGXING	530	532
+CN	東魏|东魏|동위|DONGWEI		534	550
+CN	東魏	天平|천평|TIANPING	534	537
+CN	東魏	元象|원상|YUANXIANG	538	539
+CN	東魏	興和|兴和|흥화|XINGHE	539	542
+CN	東魏	武定|무정|WUDING	543	550
+CN	西魏|서위|XIWEI		535	551
+CN	西魏	大統|大统|대통|DATONG	535	551
+CN	北齊|北齐|북제|BEIQI		550	577
+CN	北齊	天保|천보|TIANBAO	550	559
+CN	北齊	乾明|건명|QIANMING	560	560
+CN	北齊	皇建|황건|HUANGJIAN	560	561
+CN	北齊	太寧|太宁|태녕|TAINING	561	562
+CN	北齊	河清|하청|HEQING	562	565
+CN	北齊	天統|天统|천통|TIANTONG	565	569
+CN	北齊	武平|무평|WUPING	570	576
+CN	北齊	隆化|융화|LONGHUA	576	576
+CN	北齊	承光|승광|CHENGGUANG	577	577
+CN	高延宗|고연종|GAOYANZONG		576	576
+CN	高延宗	德昌|덕창|DECHANG	576	576
+CN	北周|북주|BEIZHOU		559	581
+CN	北周	武成|무성|WUCHENG	559	560
+CN	北周	保定|보정|BAODING	561	565
+CN	北周	天和|천화|TIANHE	566	572
+CN	北周	建德|건덕|JIANDE	572	578
+CN	北周	宣政|선정|XUANZHENG	578	578
+CN	北周	大成|대성|DACHENG	579	579
+CN	北周	大象|대상|DAXIANG	579	580
+CN	北周	大定|대정|DADING	581	581
+CN	劉沒鐸|刘没铎|유몰탁|LIUMEIDUO		577	577
+CN	劉沒鐸	石平|석평|SHIPING	577	577
+CN	柔然|유연|ROURAN		466	520
+CN	柔然	永康|영강|YONGKANG	466	484
+CN	柔然	太平|태평|TAIPING	485	491
+CN	柔然	太安|태안|TAIAN	492	505
+CN	柔然	始平|시평|SHIPING	506	507
+CN	柔然	建昌|건창|JIANCHANG	508	520
+CN	高昌|고창|GAOCHANG		489	640
+CN	高昌	建初|건초|JIANCHU	489	496
+CN	高昌	承平|승평|CHENGPING	502	509
+CN	高昌	義熙|义熙|의희|YIXI	510	525
+CN	高昌	甘露|감로|GANLU	526	530
+CN	高昌	章和|장화|ZHANGHE	531	548
+CN	高昌	永平|영평|YONGPING	549	550
+CN	高昌	和平|화평|HEPING	551	554
+CN	高昌	建昌|건창|JIANCHANG	555	560
+CN	高昌	延昌|연창|YANCHANG	561	601
+CN	高昌	延和|연화|YANHE	602	613
+CN	高昌	義和|义和|의화|YIHE	614	619
+CN	高昌	重光|중광|CHONGGUANG	620	623
+CN	高昌	延壽|延寿|연수|YANSHOU	624	640
+CN	隋|수|SUI		581	619
+CN	隋	開皇|开皇|개황|KAIHUANG	581	600
+CN	隋	仁壽|仁寿|인수|RENSHOU	601	604
+CN	隋	大業|大业|대업|DAYE	605	618
+CN	隋	義寧|义宁|의녕|YINING	617	618
+CN	隋	皇泰|황태|HUANGTAI	618	619
+CN	向海明|향해명|XIANGHAIMING		613	613
+CN	向海明	白烏|白乌|백오|BAIWU	613	613
+CN	劉迦論|刘迦论|유가론|LIUJIALUN		614	614
+CN	劉迦論	大世|대세|DASHI	614	614
+CN	操師乞|操师乞|조사걸|CAOSHIQI		616	616
+CN	操師乞	始興|始兴|시흥|SHIXING	616	616
+CN	林士弘|임사홍|LINSHIHONG		616	622
+CN	林士弘	太平|태평|TAIPING	616	622
+CN	竇建德|窦建德|두건덕|DOUJIANDE		617	621
+CN	竇建德	丁丑|정축|DINGCHOU	617	618
+CN	竇建德	五鳳|五凤|오봉|WUFENG	618	621
+CN	李密|이밀|LIMI		617	618
+CN	李密	永平|영평|YONGPING	617	618
+CN	劉武周|刘武周|유무주|LIUWUZHOU		617	620
+CN	劉武周	天興|天兴|천흥|TIANXING	617	620
+CN	郭子和|곽자화|GUOZIHE		617	618
+CN	郭子和	正平|정평|ZHENGPING	617	618
+CN	薛舉|薛举|XUEJU		617	618
+CN	薛舉	秦興|秦兴|진흥|QINXING	617	618
+CN	李軌|李轨|이궤|LIGUI		617	619
+CN	李軌	安樂|安乐|안락|ANLE	617	619
+CN	蕭銑|萧铣|소선|XIAOXIAN		617	621
+CN	蕭銑	鳴鳳|鸣凤|명봉|MINGFENG	617	621
+CN	曹武徹|曹武彻|조무철|CAOWUCHE		617	617
+CN	曹武徹	通聖|通圣|통성|TONGSHENG	617	617
+CN	梁師都|梁师都|양사도|LIANGSHIDOU		618	628
+CN	梁師都	永隆|영륭|YONGLONG	618	628
+CN	唐|당|TANG		618	907
+CN	唐	武德|무덕|WUDE	618	626
+CN	唐	貞觀|贞观|정관|ZHENGUAN	627	649
+CN	唐	永徽|영휘|YONGHUI	650	655
+CN	唐	顯慶|显庆|현경|XIANQING	656	661
+CN	唐	龍朔|龙朔|용삭|LONGSHUO	661	663
+CN	唐	麟德|인덕|LINDE	664	665
+CN	唐	乾封|건봉|QIANFENG	666	668
+CN	唐	總章|总章|총장|ZONGZHANG	668	670
+CN	唐	咸亨|함형|XIANHENG	670	674
+CN	唐	上元|상원|SHANGYUAN	674	676
+CN	唐	儀鳳|仪凤|의봉|YIFENG	676	679
+CN	唐	調露|调露|조로|TIAOLU	679	680
+CN	唐	永隆|영륭|YONGLONG	680	681
+CN	唐	開耀|开耀|개요|KAIYAO	681	682
+CN	唐	永淳|영순|YONGCHUN	682	683
+CN	唐	弘道|홍도|HONGDAO	683	683
+CN	唐	嗣聖|嗣圣|사성|SISHENG	684	684
+CN	唐	文明|문명|WENMING	684	684
+CN	唐	光宅|광택|GUANGZHAI	684	684
+CN	唐	垂拱|수공|CHUIGONG	685	688
+CN	唐	永昌|영창|YONGCHANG	689	689
+CN	唐	載初|载初|재초|ZAICHU	690	690
+CN	唐	景龍|景龙|경룡|JINGLONG	707	710
+CN	唐	唐隆|당륭|TANGLONG	710	710
+CN	唐	景雲|景云|경운|JINGYUN	710	712
+CN	唐	太極|太极|태극|TAIJI	712	712
+CN	唐	延和|연화|YANHE	712	712
+CN	唐	先天|선천|XIANTIAN	712	713
+CN	唐	開元|开元|개원|KAIYUAN	713	741
+CN	唐	天寶|天宝|천보|TIANBAO	742	756
+CN	唐	至德|지덕|ZHIDE	756	758
+CN	唐	乾元|건원|QIANYUAN	758	760
+CN	唐	上元|상원|SHANGYUAN	760	761
+CN	唐	寶應|宝应|보응|BAOYING	762	763
+CN	唐	廣德|广德|광덕|GUANGDE	763	764
+CN	唐	永泰|영태|YONGTAI	765	766
+CN	唐	大曆|大历|대력|DALI	766	779
+CN	唐	建中|건중|JIANZHONG	780	783
+CN	唐	興元|兴元|흥원|XINGYUAN	784	784
+CN	唐	貞元|贞元|정원|ZHENYUAN	785	805
+CN	唐	永貞|永贞|영정|YONGZHEN	805	805
+CN	唐	元和|원화|YUANHE	806	820
+CN	唐	永新|영신|YONGXIN	820	820
+CN	唐	長慶|长庆|장경|CHANGQING	821	824
+CN	唐	寶曆|宝历|보력|BAOLI	825	827
+CN	唐	大和|대화|DAHE	827	835
+CN	唐	開成|开成|개성|KAICHENG	836	840
+CN	唐	會昌|会昌|회창|HUICHANG	841	846
+CN	唐	大中|대중|DAZHONG	847	860
+CN	唐	咸通|함통|XIANTONG	860	874
+CN	唐	乾符|건부|QIANFU	874	879
+CN	唐	廣明|广明|광명|GUANGMING	880	881
+CN	唐	中和|중화|ZHONGHE	881	885
+CN	唐	光啟|光启|광계|GUANGQI	885	888
+CN	唐	文德|문덕|WENDE	888	888
+CN	唐	龍紀|龙纪|용기|LONGJI	889	889
+CN	唐	大順|大顺|대순|DASHUN	890	891
+CN	唐	景福|경복|JINGFU	892	893
+CN	唐	乾寧|乾宁|건녕|QIANNING	894	898
+CN	唐	光化|광화|GUANGHUA	898	901
+CN	唐	天復|天复|천복|TIANFU	901	904
+CN	唐	天祐|천우|TIANYOU	904	907
+CN	武周|무주|WUZHOU		690	707
+CN	武周	天授|천수|TIANSHOU	690	692
+CN	武周	如意|여의|RUYI	692	692
+CN	武周	長壽|长寿|장수|CHANGSHOU	692	694
+CN	武周	延載|延载|연재|YANZAI	694	694
+CN	武周	證聖|证圣|증성|ZHENGSHENG	695	695
+CN	武周	天冊萬歲|天册万岁|천책만세|TIANCEWANSUI	695	696
+CN	武周	萬歲登封|万岁登封|만세등봉|WANSUIDENGFENG	696	696
+CN	武周	萬歲通天|万岁通天|만세통천|WANSUITONGTIAN	696	697
+CN	武周	神功|신공|SHENGONG	697	697
+CN	武周	聖曆|圣历|성력|SHENGLI	698	700
+CN	武周	久視|久视|구시|JIUSHI	700	701
+CN	武周	大足|대족|DAZU	701	701
+CN	武周	長安|长安|장안|CHANGAN	701	704
+CN	武周	神龍|神龙|신룡|SHENLONG	705	707
+CN	宇文化及|우문화급|YUWENHUAJI		618	619
+CN	宇文化及	天壽|天寿|천수|TIANSHOU	618	619
+CN	朱粲|주찬|ZHUCAN		618	619
+CN	朱粲	昌達|昌达|창달|CHANGDA	618	619
+CN	高開道|高开道|고개도|GAOKAIDAO		618	624
+CN	高開道	始興|始兴|시흥|SHIXING	618	624
+CN	高曇晟|高昙晟|고담성|GAOTANCHENG		618	618
+CN	高曇晟	法輪|法轮|법륜|FALUN	618	618
+CN	王世充|왕세충|WANGSHICHONG		619	621
+CN	王世充	開明|开明|개명|KAIMING	619	621
+CN	沈法興|沈法兴|심법흥|SHENFAXING		619	620
+CN	沈法興	延康|연강|YANKANG	619	620
+CN	李子通|이자통|LIZITONG		619	621
+CN	李子通	明政|명정|MINGZHENG	619	621
+CN	劉黑闥|刘黑闼|유흑달|LIUHEITA		622	623
+CN	劉黑闥	天造|천조|TIANZAO	622	623
+CN	輔公祏|辅公祏|보공석|FUGONGSHI		623	624
+CN	輔公祏	天明|천명|TIANMING	623	624
+CN	王摩沙|왕마사|WANGMOSHA		623	623
+CN	王摩沙	進通|进通|진통|JINTONG	623	623
+CN	李重福|이중복|LICHONGFU		710	710
+CN	李重福	中元克復|中元克复|중원극복|ZHONGYUANKEFU	710	710
+CN	安祿山|安禄山|안록산|ANLUSHAN		756	757
+CN	安祿山	聖武|圣武|성무|SHENGWU	756	757
+CN	安慶緒|安庆绪|ANQINGXU		758	759
+CN	安慶緒	天成|천성|TIANCHENG	758	759
+CN	史思明|사사명|SHISIMING		759	761
+CN	史思明	應天|应天|응천|YINGTIAN	759	759
+CN	史思明	順天|顺天|순천|SHUNTIAN	759	761
+CN	史朝義|史朝义|사조의|SHICHAOYI		761	763
+CN	史朝義	顯聖|显圣|현성|XIANSHENG	761	763
+CN	段子璋|단자장|DUANZIZHANG		761	761
+CN	段子璋	黃龍|黄龙|황룡|HUANGLONG	761	761
+CN	李珍|이진|LIZHEN		761	1456
+CN	李珍	正德|정덕|ZHENGDE	761	761
+CN	李珍	天順|天顺|천순|TIANSHUN	1456	1456
+CN	袁晁|원조|YUANCHAO		762	763
+CN	袁晁	寶勝|宝胜|보승|BAOSHENG	762	763
+CN	朱泚|주자|ZHUCI		783	784
+CN	朱泚	應天|应天|응천|YINGTIAN	783	783
+CN	朱泚	天皇|천황|TIANHUANG	784	784
+CN	李希烈|이희렬|LIXILIE		784	786
+CN	李希烈	武成|무성|WUCHENG	784	786
+CN	裘甫|구보|QIUFU		860	860
+CN	裘甫	羅平|罗平|나평|LUOPING	860	860
+CN	黃巢|黄巢|황소|HUANGCHAO		878	884
+CN	黃巢	王霸|왕패|WANGBA	878	880
+CN	黃巢	金統|金统|김통|JINTONG	880	884
+CN	李熅|李煴|이온|LIYUN		886	886
+CN	李熅	建貞|建贞|건정|JIANZHEN	886	886
+CN	董昌|동창|DONGCHANG		895	896
+CN	董昌	順天|顺天|순천|SHUNTIAN	895	896
+CN	吐蕃|토번|TUBO		815	838
+CN	吐蕃	彝泰|이태|YITAI	815	838
+CN	于闐|于阗|YUTIAN		912	982
+CN	于闐	同慶|同庆|동경|TONGQING	912	949
+CN	于闐	天興|天兴|천흥|TIANXING	950	963
+CN	于闐	天壽|天寿|천수|TIANSHOU	963	966
+CN	于闐	天尊|천존|TIANZUN	967	977
+CN	于闐	中興|中兴|중흥|ZHONGXING	978	982
+CN	東丹|东丹|동단|DONGDAN		926	936
+CN	東丹	甘露|감로|GANLU	926	936
+CN	定安|정안|DINGAN		976	976
+CN	定安	元興|元兴|원흥|YUANXING	976	976
+CN	南詔|南诏|남조|NANZHAO		752	902
+CN	南詔	贊普鍾|赞普锺|찬보종|ZANPUZHONG	752	768
+CN	南詔	長壽|长寿|장수|CHANGSHOU	769	779
+CN	南詔	見龍|见龙|현룡|JIANLONG	780	783
+CN	南詔	上元|상원|SHANGYUAN	784	808
+CN	南詔	應道|应道|응도|YINGDAO	809	810
+CN	南詔	龍興|龙兴|용흥|LONGXING	811	816
+CN	南詔	全義|全义|전의|QUANYI	816	819
+CN	南詔	大豐|大丰|대풍|DAFENG	820	823
+CN	南詔	保和|보화|BAOHE	824	839
+CN	南詔	天啟|天启|천계|TIANQI	840	859
+CN	南詔	建極|建极|건극|JIANJI	860	877
+CN	南詔	貞明承智大同|贞明承智大同|정명승지대동|ZHENMINGCHENGZHIDATONG	877	888
+CN	南詔	嵯耶|차야|CUOYE	889	897
+CN	南詔	中興|中兴|중흥|ZHONGXING	897	902
+CN	大長和|大长和|대장화|DACHANGHE		903	927
+CN	大長和	安國|安国|안국|ANGUO	903	909
+CN	大長和	孝治|효치|XIAOZHI	910	914
+CN	大長和	天瑞景星|천서경성|TIANRUIJINGXING	915	916
+CN	大長和	安和|안화|ANHE	917	920
+CN	大長和	貞祐|贞祐|정우|ZHENYOU	921	924
+CN	大長和	初曆|初历|초력|CHULI	925	926
+CN	大長和	天應|天应|천응|TIANYING	927	927
+CN	大天興|大天兴|대천흥|DATIANXING		928	929
+CN	大天興	尊聖|尊圣|존성|ZUNSHENG	928	929
+CN	大義寧|大义宁|대의녕|DAYINING		929	937
+CN	大義寧	興聖|兴圣|흥성|XINGSHENG	929	930
+CN	大義寧	大明|대명|DAMING	931	937
+CN	大理|대리|DALI		938	1093
+CN	大理	文德|문덕|WENDE	938	944
+CN	大理	文經|文经|문경|WENJING	945	945
+CN	大理	至治|지치|ZHIZHI	946	951
+CN	大理	明德|명덕|MINGDE	952	952
+CN	大理	廣德|广德|광덕|GUANGDE	953	967
+CN	大理	順德|顺德|순덕|SHUNDE	968	968
+CN	大理	明政|명정|MINGZHENG	969	985
+CN	大理	廣明|广明|광명|GUANGMING	986	988
+CN	大理	明聖|明圣|명성|MINGSHENG	989	991
+CN	大理	明統|明统|명통|MINGTONG	992	996
+CN	大理	明治|명치|MINGZHI	997	1005
+CN	大理	明應|明应|명응|MINGYING	1006	1009
+CN	大理	明啟|明启|명계|MINGQI	1010	1022
+CN	大理	明通|명통|MINGTONG	1023	1026
+CN	大理	正治|정치|ZHENGZHI	1027	1041
+CN	大理	聖明|圣明|성명|SHENGMING	1042	1042
+CN	大理	天明|천명|TIANMING	1043	1044
+CN	大理	保安|보안|BAOAN	1045	1052
+CN	大理	政安|정안|ZHENGAN	1053	1061
+CN	大理	正德|정덕|ZHENGDE	1062	1073
+CN	大理	保德|보덕|BAODE	1074	1075
+CN	大理	上德|상덕|SHANGDE	1076	1076
+CN	大理	廣安|广安|광안|GUANGAN	1077	1080
+CN	大理	上明|상명|SHANGMING	1081	1081
+CN	大理	保立|보립|BAOLI	1082	1082
+CN	大理	建安|건안|JIANAN	1083	1091
+CN	大理	天祐|천우|TIANYOU	1091	1093
+CN	大中|대중|DAZHONG		1094	1095
+CN	大中	上治|상치|SHANGZHI	1094	1095
+CN	後大理|后大理|후대리|HOUDALI		1096	1254
+CN	後大理	天授|천수|TIANSHOU	1096	1096
+CN	後大理	明開|明开|명개|MINGKAI	1097	1103
+CN	後大理	天政|천정|TIANZHENG	1103	1104
+CN	後大理	文安|문안|WENAN	1104	1108
+CN	後大理	日新|일신|RIXIN	1108	1109
+CN	後大理	文治|문치|WENZHI	1110	1121
+CN	後大理	嘉永|가영|JIAYONG	1122	1128
+CN	後大理	保天|보천|BAOTIAN	1129	1137
+CN	後大理	廣運|广运|광운|GUANGYUN	1138	1147
+CN	後大理	永貞|永贞|영정|YONGZHEN	1147	1148
+CN	後大理	大寶|大宝|대보|DABAO	1149	1156
+CN	後大理	龍興|龙兴|용흥|LONGXING	1157	1161
+CN	後大理	盛明|성명|SHENGMING	1162	1163
+CN	後大理	建德|건덕|JIANDE	1164	1171
+CN	後大理	利貞|利贞|이정|LIZHEN	1172	1175
+CN	後大理	盛德|성덕|SHENGDE	1176	1180
+CN	後大理	嘉會|嘉会|가회|JIAHUI	1181	1184
+CN	後大理	元亨|원형|YUANHENG	1185	1195
+CN	後大理	定安|정안|DINGAN	1195	1200
+CN	後大理	鳳曆|凤历|봉력|FENGLI	1200	1200
+CN	後大理	天開|天开|천개|TIANKAI	1205	1225
+CN	後大理	天輔|天辅|천보|TIANFU	1226	1226
+CN	後大理	仁壽|仁寿|인수|RENSHOU	1227	1238
+CN	後大理	道隆|도륭|DAOLONG	1239	1251
+CN	後大理	天定|천정|TIANDING	1251	1254
+CN	高貞明|高贞明|고정명|GAOZHENMING		1174	1174
+CN	高貞明	興正|兴正|흥정|XINGZHENG	1174	1174
+CN	高妙音護|高妙音护|고묘음호|GAOMIAOYINHU		1176	1176
+CN	高妙音護	至德|지덕|ZHIDE	1176	1176
+CN	後梁|后梁|후량|HOULIANG		907	923
+CN	後梁	開平|开平|개평|KAIPING	907	911
+CN	後梁	乾化|건화|QIANHUA	911	915
+CN	後梁	鳳曆|凤历|봉력|FENGLI	913	913
+CN	後梁	貞明|贞明|정명|ZHENMING	915	921
+CN	後梁	龍德|龙德|용덕|LONGDE	921	923
+CN	劉守光|刘守光|유수광|LIUSHOUGUANG		911	913
+CN	劉守光	應天|应天|응천|YINGTIAN	911	913
+CN	後唐|后唐|후당|HOUTANG		923	936
+CN	後唐	同光|동광|TONGGUANG	923	926
+CN	後唐	天成|천성|TIANCHENG	926	930
+CN	後唐	長興|长兴|장흥|CHANGXING	930	934
+CN	後唐	應順|应顺|응순|YINGSHUN	934	934
+CN	後唐	清泰|청태|QINGTAI	934	936
+CN	後晉|后晋|후진|HOUJIN		936	946
+CN	後晉	天福|천복|TIANFU	936	944
+CN	後晉	開運|开运|개운|KAIYUN	944	946
+CN	後漢 (五代)|后汉|후한|HOUHAN		948	950
+CN	後漢 (五代)	乾祐|건우|QIANYOU	948	950
+CN	後周|后周|후주|HOUZHOU		951	960
+CN	後周	廣順|广顺|광순|GUANGSHUN	951	953
+CN	後周	顯德|显德|현덕|XIANDE	954	960
+CN	楊吳|杨吴|양오|YANGWU|吳 (十國)|吴|오|WU		919	937
+CN	楊吳	武義|武义|무의|WUYI	919	921
+CN	楊吳	順義|顺义|순의|SHUNYI	921	927
+CN	楊吳	乾貞|乾贞|건정|QIANZHEN	927	929
+CN	楊吳	大和|대화|DAHE	929	935
+CN	楊吳	天祚|천조|TIANZUO	935	937
+CN	南唐|남당|NANTANG		937	958
+CN	南唐	昇元|승원|SHENGYUAN	937	943
+CN	南唐	保大|보대|BAODA	943	957
+CN	南唐	中興|中兴|중흥|ZHONGXING	958	958
+CN	南唐	交泰|교태|JIAOTAI	958	958
+CN	吳越|吴越|오월|WUYUE		908	931
+CN	吳越	天寶|天宝|천보|TIANBAO	908	912
+CN	吳越	寶大|宝大|보대|BAODA	924	925
+CN	吳越	寶正|宝正|보정|BAOZHENG	926	931
+CN	閩|闽|민|MIN		933	945
+CN	閩	龍啟|龙启|용계|LONGQI	933	934
+CN	閩	永和|영화|YONGHE	935	936
+CN	閩	通文|통문|TONGWEN	936	939
+CN	閩	永隆|영륭|YONGLONG	939	944
+CN	閩	天德|천덕|TIANDE	943	945
+CN	南漢|南汉|남한|NANHAN		917	971
+CN	南漢	乾亨|건형|QIANHENG	917	925
+CN	南漢	白龍|白龙|백룡|BAILONG	925	928
+CN	南漢	大有|대유|DAYOU	928	942
+CN	南漢	光天|광천|GUANGTIAN	942	943
+CN	南漢	應乾|应乾|응건|YINGQIAN	943	943
+CN	南漢	乾和|건화|QIANHE	943	958
+CN	南漢	大寶|大宝|대보|DABAO	958	971
+CN	張遇賢|张遇贤|장우현|ZHANGYUXIAN		942	943
+CN	張遇賢	永樂|永乐|영락|YONGLE	942	943
+CN	前蜀|전촉|QIANSHU		908	925
+CN	前蜀	武成|무성|WUCHENG	908	910
+CN	前蜀	永平|영평|YONGPING	911	915
+CN	前蜀	通正|통정|TONGZHENG	916	916
+CN	前蜀	天漢|天汉|천한|TIANHAN	917	917
+CN	前蜀	光天|광천|GUANGTIAN	918	918
+CN	前蜀	乾德|건덕|QIANDE	919	924
+CN	前蜀	咸康|함강|XIANKANG	925	925
+CN	後蜀|后蜀|후촉|HOUSHU		934	965
+CN	後蜀	明德|명덕|MINGDE	934	937
+CN	後蜀	廣政|广政|광정|GUANGZHENG	938	965
+CN	北漢|北汉|북한|BEIHAN		957	979
+CN	北漢	天會|天会|천회|TIANHUI	957	973
+CN	北漢	廣運|广运|광운|GUANGYUN	974	979
+CN	北宋|북송|BEISONG|宋|송|SONG		960	1127
+CN	北宋	建隆|건륭|JIANLONG	960	963
+CN	北宋	乾德|건덕|QIANDE	963	968
+CN	北宋	開寶|开宝|개보|KAIBAO	968	976
+CN	北宋	太平興國|太平兴国|태평흥국|TAIPINGXINGGUO	976	984
+CN	北宋	雍熙|옹희|YONGXI	984	987
+CN	北宋	端拱|단공|DUANGONG	988	989
+CN	北宋	淳化|순화|CHUNHUA	990	994
+CN	北宋	至道|지도|ZHIDAO	995	997
+CN	北宋	咸平|함평|XIANPING	998	1003
+CN	北宋	景德|경덕|JINGDE	1004	1007
+CN	北宋	大中祥符|대중상부|DAZHONGXIANGFU	1008	1016
+CN	北宋	天禧|천희|TIANXI	1017	1021
+CN	北宋	乾興|乾兴|건흥|QIANXING	1022	1022
+CN	北宋	天聖|天圣|천성|TIANSHENG	1023	1032
+CN	北宋	明道|명도|MINGDAO	1032	1033
+CN	北宋	景祐|경우|JINGYOU	1034	1038
+CN	北宋	寶元|宝元|보원|BAOYUAN	1038	1040
+CN	北宋	康定|강정|KANGDING	1040	1041
+CN	北宋	慶曆|庆历|경력|QINGLI	1041	1048
+CN	北宋	皇祐|황우|HUANGYOU	1049	1054
+CN	北宋	至和|지화|ZHIHE	1054	1056
+CN	北宋	嘉祐|가우|JIAYOU	1056	1063
+CN	北宋	治平|치평|ZHIPING	1064	1067
+CN	北宋	熙寧|熙宁|희녕|XINING	1068	1077
+CN	北宋	元豐|元丰|원풍|YUANFENG	1078	1085
+CN	北宋	元祐|원우|YUANYOU	1086	1094
+CN	北宋	紹聖|绍圣|소성|SHAOSHENG	1094	1098
+CN	北宋	元符|원부|YUANFU	1098	1100
+CN	北宋	建中靖國|建中靖国|건중정국|JIANZHONGJINGGUO	1101	1101
+CN	北宋	崇寧|崇宁|숭녕|CHONGNING	1102	1106
+CN	北宋	大觀|大观|대관|DAGUAN	1107	1110
+CN	北宋	政和|정화|ZHENGHE	1111	1118
+CN	北宋	重和|중화|CHONGHE	1118	1119
+CN	北宋	宣和|선화|XUANHE	1119	1125
+CN	北宋	靖康|정강|JINGKANG	1126	1127
+CN	李順|李顺|이순|LISHUN		994	994
+CN	李順	應運|应运|응운|YINGYUN	994	994
+CN	王均|왕균|WANGJUN		1000	1000
+CN	王均	化順|化顺|화순|HUASHUN	1000	1000
+CN	王則|王则|왕칙|WANGZE		1047	1048
+CN	王則	得聖|得圣|득성|DESHENG	1047	1048
+CN	儂智高|侬智高|농지고|NONGZHIGAO		1049	1053
+CN	儂智高	景瑞|경서|JINGRUI	1049	1052
+CN	儂智高	啟曆|启历|계력|QILI	1052	1053
+CN	方臘|方腊|방랍|FANGLA		1120	1121
+CN	方臘	永樂|永乐|영락|YONGLE	1120	1121
+CN	南宋|남송|NANSONG|宋|송|SONG		1127	1279
+CN	南宋	建炎|건염|JIANYAN	1127	1130
+CN	南宋	紹興|绍兴|소흥|SHAOXING	1131	1162
+CN	南宋	隆興|隆兴|융흥|LONGXING	1163	1164
+CN	南宋	乾道|건도|QIANDAO	1165	1173
+CN	南宋	淳熙|순희|CHUNXI	1174	1189
+CN	南宋	紹熙|绍熙|소희|SHAOXI	1190	1194
+CN	南宋	慶元|庆元|경원|QINGYUAN	1195	1200
+CN	南宋	嘉泰|가태|JIATAI	1201	1204
+CN	南宋	開禧|开禧|개희|KAIXI	1205	1207
+CN	南宋	嘉定|가정|JIADING	1208	1224
+CN	南宋	寶慶|宝庆|보경|BAOQING	1225	1227
+CN	南宋	紹定|绍定|소정|SHAODING	1228	1233
+CN	南宋	端平|단평|DUANPING	1234	1236
+CN	南宋	嘉熙|가희|JIAXI	1237	1240
+CN	南宋	淳祐|순우|CHUNYOU	1241	1252
+CN	南宋	寶祐|宝祐|보우|BAOYOU	1253	1258
+CN	南宋	開慶|开庆|개경|KAIQING	1259	1259
+CN	南宋	景定|경정|JINGDING	1260	1264
+CN	南宋	咸淳|함순|XIANCHUN	1265	1274
+CN	南宋	德祐|덕우|DEYOU	1275	1276
+CN	南宋	景炎|경염|JINGYAN	1276	1278
+CN	南宋	祥興|祥兴|상흥|XIANGXING	1278	1279
+CN	趙旉|赵旉|ZHAOFU		1129	1129
+CN	趙旉	明受|명수|MINGSHOU	1129	1129
+CN	鍾相|锺相|종상|ZHONGXIANG		1130	1130
+CN	鍾相	天載|天载|천재|TIANZAI	1130	1130
+CN	劉豫|刘豫|유예|LIUYU		1130	1137
+CN	劉豫	阜昌|부창|FUCHANG	1130	1137
+CN	楊幺|杨幺|양요|YANGYAO		1133	1135
+CN	楊幺	大聖天王|大圣天王|대성천왕|DASHENGTIANWANG	1133	1135
+CN	王法恩|왕법은|WANGFAEN		1141	1141
+CN	王法恩	羅平|罗平|나평|LUOPING	1141	1141
+CN	阿謝|阿谢|아사|AXIE		1176	1176
+CN	阿謝	乾貞|乾贞|건정|QIANZHEN	1176	1176
+CN	李接|이접|LIJIE		1179	1179
+CN	李接	羅平|罗平|나평|LUOPING	1179	1179
+CN	吳曦|吴曦|오희|WUXI		1207	1207
+CN	吳曦	轉運|转运|전운|ZHUANYUN	1207	1207
+CN	廖森|요삼|LIAOSEN		1229	1229
+CN	廖森	重德|중덕|CHONGDE	1229	1229
+CN	遼|辽|요|LIAO		916	1125
+CN	遼	神冊|神册|신책|SHENCE	916	922
+CN	遼	天贊|天赞|천찬|TIANZAN	922	926
+CN	遼	天顯|天显|천현|TIANXIAN	926	938
+CN	遼	會同|会同|회동|HUITONG	938	947
+CN	遼	大同|대동|DATONG	947	947
+CN	遼	天祿|天禄|천록|TIANLU	947	951
+CN	遼	應曆|应历|응력|YINGLI	951	969
+CN	遼	保寧|保宁|보녕|BAONING	969	979
+CN	遼	乾亨|건형|QIANHENG	979	983
+CN	遼	統和|统和|통화|TONGHE	983	1012
+CN	遼	開泰|开泰|개태|KAITAI	1012	1021
+CN	遼	太平|태평|TAIPING	1021	1031
+CN	遼	景福|경복|JINGFU	1031	1032
+CN	遼	重熙|중희|CHONGXI	1032	1055
+CN	遼	清寧|清宁|청녕|QINGNING	1055	1064
+CN	遼	咸雍|함옹|XIANYONG	1065	1074
+CN	遼	大康|대강|DAKANG	1075	1084
+CN	遼	大安|대안|DAAN	1085	1094
+CN	遼	壽昌|寿昌|수창|SHOUCHANG	1095	1101
+CN	遼	乾統|乾统|건통|QIANTONG	1101	1110
+CN	遼	天慶|天庆|천경|TIANQING	1111	1120
+CN	遼	保大|보대|BAODA	1121	1125
+CN	大延琳|대연림|DAYANLIN		1029	1030
+CN	大延琳	天慶|天庆|천경|TIANQING	1029	1030
+CN	高永昌|고영창|GAOYONGCHANG		1116	1116
+CN	高永昌	隆基|융기|LONGJI	1116	1116
+CN	耶律淳|야률순|YELUCHUN		1122	1122
+CN	耶律淳	建福|건복|JIANFU	1122	1122
+CN	蕭普賢女|萧普贤女|소보현녀|XIAOPUXIANNU		1122	1122
+CN	蕭普賢女	德興|德兴|덕흥|DEXING	1122	1122
+CN	回離保|回离保|회리보|HUILIBAO		1123	1123
+CN	回離保	天復|天复|천복|TIANFU	1123	1123
+CN	蕭幹|萧干|소간|XIAOGAN		1123	1123
+CN	蕭幹	天嗣|천사|TIANSI	1123	1123
+CN	耶律雅里|야률아리|YELUYALI		1123	1123
+CN	耶律雅里	神曆|神历|신력|SHENLI	1123	1123
+CN	西遼|西辽|서료|XILIAO		1124	1211
+CN	西遼	延慶|延庆|연경|YANQING	1124	1133
+CN	西遼	康國|康国|강국|KANGGUO	1134	1143
+CN	西遼	咸清|함청|XIANQING	1144	1150
+CN	西遼	續興|续兴|속흥|XUXING	1151	1163
+CN	西遼	崇福|숭복|CHONGFU	1164	1177
+CN	西遼	天喜|천희|TIANXI	1178	1211
+CN	西夏|서하|XIXIA		1032	1227
+CN	西夏	顯道|显道|현도|XIANDAO	1032	1034
+CN	西夏	開運|开运|개운|KAIYUN	1034	1034
+CN	西夏	廣運|广运|광운|GUANGYUN	1034	1036
+CN	西夏	大慶|大庆|대경|DAQING	1036	1038
+CN	西夏	天授禮法延祚|天授礼法延祚|천수례법연조|TIANSHOULIFAYANZUO	1038	1048
+CN	西夏	延嗣寧國|延嗣宁国|연사녕국|YANSININGGUO	1049	1049
+CN	西夏	天祐垂聖|天祐垂圣|천우수성|TIANYOUCHUISHENG	1050	1052
+CN	西夏	福聖承道|福圣承道|복성승도|FUSHENGCHENGDAO	1053	1056
+CN	西夏	奲都|다도|DUODOU	1057	1062
+CN	西夏	拱化|공화|GONGHUA	1063	1067
+CN	西夏	乾道|건도|QIANDAO	1068	1069
+CN	西夏	天賜禮盛國慶|天赐礼盛国庆|천사례성국경|TIANCILISHENGGUOQING	1069	1073
+CN	西夏	大安|대안|DAAN	1074	1084
+CN	西夏	天安禮定|天安礼定|천안례정|TIANANLIDING	1085	1086
+CN	西夏	天儀治平|天仪治平|천의치평|TIANYIZHIPING	1087	1090
+CN	西夏	天祐民安|천우민안|TIANYOUMINAN	1090	1097
+CN	西夏	永安|영안|YONGAN	1098	1100
+CN	西夏	貞觀|贞观|정관|ZHENGUAN	1101	1113
+CN	西夏	雍寧|雍宁|옹녕|YONGNING	1114	1118
+CN	西夏	元德|원덕|YUANDE	1119	1126
+CN	西夏	正德|정덕|ZHENGDE	1127	1134
+CN	西夏	大德|대덕|DADE	1135	1139
+CN	西夏	大慶|大庆|대경|DAQING	1140	1143
+CN	西夏	人慶|人庆|인경|RENQING	1144	1148
+CN	西夏	天盛|천성|TIANSHENG	1149	1169
+CN	西夏	乾祐|건우|QIANYOU	1170	1193
+CN	西夏	天慶|天庆|천경|TIANQING	1194	1206
+CN	西夏	應天|应天|응천|YINGTIAN	1206	1209
+CN	西夏	皇建|황건|HUANGJIAN	1210	1211
+CN	西夏	光定|광정|GUANGDING	1211	1223
+CN	西夏	乾定|건정|QIANDING	1223	1226
+CN	西夏	寶義|宝义|보의|BAOYI	1226	1227
+CN	金|금|JIN		1115	1234
+CN	金	收國|收国|수국|SHOUGUO	1115	1116
+CN	金	天輔|天辅|천보|TIANFU	1117	1123
+CN	金	天會|天会|천회|TIANHUI	1123	1137
+CN	金	天眷|천권|TIANJUAN	1138	1140
+CN	金	皇統|皇统|황통|HUANGTONG	1141	1149
+CN	金	天德|천덕|TIANDE	1149	1153
+CN	金	貞元|贞元|정원|ZHENYUAN	1153	1156
+CN	金	正隆|정륭|ZHENGLONG	1156	1161
+CN	金	大定|대정|DADING	1161	1189
+CN	金	明昌|명창|MINGCHANG	1190	1196
+CN	金	承安|승안|CHENGAN	1196	1200
+CN	金	泰和|태화|TAIHE	1201	1208
+CN	金	大安|대안|DAAN	1209	1211
+CN	金	崇慶|崇庆|숭경|CHONGQING	1212	1213
+CN	金	至寧|至宁|지녕|ZHINING	1213	1213
+CN	金	貞祐|贞祐|정우|ZHENYOU	1213	1217
+CN	金	興定|兴定|흥정|XINGDING	1217	1222
+CN	金	元光|원광|YUANGUANG	1222	1223
+CN	金	正大|정대|ZHENGDA	1224	1231
+CN	金	開興|开兴|개흥|KAIXING	1232	1232
+CN	金	天興|天兴|천흥|TIANXING	1232	1234
+CN	熬羅孛極烈|熬罗孛极烈|오라패극렬|AOLUOBEIJILIE		1147	1147
+CN	熬羅孛極烈	天興|天兴|천흥|TIANXING	1147	1147
+CN	移剌窩斡|移剌窝斡|이랄와알|YILAWOWO		1161	1162
+CN	移剌窩斡	天正|천정|TIANZHENG	1161	1162
+CN	耶律德壽|耶律德寿|야률덕수|YELUDESHOU		1196	1196
+CN	耶律德壽	身聖|身圣|신성|SHENSHENG	1196	1196
+CN	耶律留哥|야률류가|YELULIUGE		1213	1216
+CN	耶律留哥	天統|天统|천통|TIANTONG	1213	1216
+CN	劉永昌|刘永昌|유영창|LIUYONGCHANG		1214	1214
+CN	劉永昌	天賜|天赐|천사|TIANCI	1214	1214
+CN	楊安兒|杨安儿|양안아|YANGANER		1214	1214
+CN	楊安兒	天順|天顺|천순|TIANSHUN	1214	1214
+CN	蒲鮮萬奴|蒲鲜万奴|포선만노|PUXIANWANNU		1215	1233
+CN	蒲鮮萬奴	天泰|천태|TIANTAI	1215	1223
+CN	蒲鮮萬奴	大同|대동|DATONG	1224	1233
+CN	張鯨|张鲸|장경|ZHANGJING		1216	1216
+CN	張鯨	大漢|大汉|대한|DAHAN	1216	1216
+CN	張致|张致|장치|ZHANGZHI		1216	1217
+CN	張致	興隆|兴隆|흥륭|XINGLONG	1216	1217
+CN	郝定|학정|HAODING		1216	1216
+CN	郝定	順天|顺天|순천|SHUNTIAN	1216	1216
+CN	耶律廝不|耶律厮不|야률시부|YELUSIBU		1216	1216
+CN	耶律廝不	天威|천위|TIANWEI	1216	1216
+CN	金山|김산|JINSHAN		1216	1217
+CN	金山	天德|천덕|TIANDE	1216	1217
+CN	元|원|YUAN		1260	1370
+CN	元	中統|中统|중통|ZHONGTONG	1260	1264
+CN	元	至元|지원|ZHIYUAN	1264	1294
+CN	元	元貞|元贞|원정|YUANZHEN	1295	1297
+CN	元	大德|대덕|DADE	1297	1307
+CN	元	至大|지대|ZHIDA	1308	1311
+CN	元	皇慶|皇庆|황경|HUANGQING	1312	1313
+CN	元	延祐|연우|YANYOU	1314	1320
+CN	元	至治|지치|ZHIZHI	1321	1323
+CN	元	泰定|태정|TAIDING	1324	1328
+CN	元	致和|치화|ZHIHE	1328	1328
+CN	元	天順|天顺|천순|TIANSHUN	1328	1328
+CN	元	天曆|天历|천력|TIANLI	1328	1330
+CN	元	至順|至顺|지순|ZHISHUN	1330	1333
+CN	元	元統|元统|원통|YUANTONG	1333	1335
+CN	元	至元|지원|ZHIYUAN	1335	1340
+CN	元	至正|지정|ZHIZHENG	1341	1370
+CN	北元|북원|BEIYUAN		1371	1388
+CN	北元	宣光|선광|XUANGUANG	1371	1378
+CN	北元	天元|천원|TIANYUAN	1379	1388
+CN	杜可用|두가용|DUKEYONG		1280	1280
+CN	杜可用	萬乘|万乘|만승|WANCHENG	1280	1280
+CN	陳吊眼|陈吊眼|진적안|CHENDIAOYAN		1281	1281
+CN	陳吊眼	昌泰|창태|CHANGTAI	1281	1281
+CN	楊鎮龍|杨镇龙|YANGZHENLONG		1289	1289
+CN	楊鎮龍	安定|안정|ANDING	1289	1289
+CN	陳空崖|陈空崖|진공애|CHENKONGYA		1297	1297
+CN	陳空崖	正治|정치|ZHENGZHI	1297	1297
+CN	陳慶安|陈庆安|진경안|CHENQINGAN		1328	1328
+CN	陳慶安	己巳|기사|JISI	1328	1328
+CN	朱光卿|주광경|ZHUGUANGQING		1337	1337
+CN	朱光卿	赤符|적부|CHIFU	1337	1337
+CN	周子旺|주자왕|ZHOUZIWANG		1338	1338
+CN	周子旺	正朔|정삭|ZHENGSHUO	1338	1338
+CN	徐壽輝|徐寿辉|서수휘|XUSHOUHUI		1350	1360
+CN	徐壽輝	治平|치평|ZHIPING	1350	1353
+CN	徐壽輝	太平|태평|TAIPING	1354	1356
+CN	徐壽輝	天啟|天启|천계|TIANQI	1356	1359
+CN	徐壽輝	天定|천정|TIANDING	1359	1360
+CN	張士誠|张士诚|장사성|ZHANGSHICHENG		1354	1357
+CN	張士誠	天佑|천우|TIANYOU	1354	1357
+CN	韓林兒|韩林儿|한림아|HANLINER		1355	1366
+CN	韓林兒	龍鳳|龙凤|용봉|LONGFENG	1355	1366
+CN	陳友諒|陈友谅|진우량|CHENYOULIANG		1360	1363
+CN	陳友諒	大義|大义|대의|DAYI	1360	1363
+CN	陳理|陈理|진리|CHENLI		1363	1364
+CN	陳理	德壽|德寿|덕수|DESHOU	1363	1364
+CN	明玉珍|명옥진|MINGYUZHEN		1363	1366
+CN	明玉珍	天統|天统|천통|TIANTONG	1363	1366
+CN	明昇|명승|MINGSHENG		1367	1371
+CN	明昇	開熙|开熙|개희|KAIXI	1367	1371
+CN	彭玉琳|팽옥림|PENGYULIN		1386	1386
+CN	彭玉琳	天定|천정|TIANDING	1386	1386
+CN	田九成|전구성|TIANJIUCHENG		1397	1397
+CN	田九成	龍鳳|龙凤|용봉|LONGFENG	1397	1397
+CN	范玉|범옥|FANYU		1419	1420
+CN	范玉	永寧|永宁|영녕|YONGNING	1419	1420
+CN	黎餓|黎饿|여아|LIE		1420	1420
+CN	黎餓	永天|영천|YONGTIAN	1420	1420
+CN	明本|명본|MINGBEN		1430	1430
+CN	明本	湧安|涌安|용안|YONGAN	1430	1430
+CN	陳鑑胡|陈鉴胡|진감호|CHENJIANHU		1448	1449
+CN	陳鑑胡	泰定|태정|TAIDING	1448	1449
+CN	黃蕭養|黄萧养|황소양|HUANGXIAOYANG		1449	1450
+CN	黃蕭養	東陽|东阳|동양|DONGYANG	1449	1450
+CN	朱徽煠|ZHUHUIZHA		1451	1451
+CN	朱徽煠	玄武|현무|XUANWU	1451	1451
+CN	也先|야선|YEXIAN		1453	1454
+CN	也先	添元|첨원|TIANYUAN	1453	1454
+CN	王斌|왕빈|WANGBIN		1457	1457
+CN	王斌	天繡|天绣|천수|TIANXIU	1457	1457
+CN	李添保|이첨보|LITIANBAO		1460	1460
+CN	李添保	武烈|무렬|WULIE	1460	1460
+CN	劉通|刘通|유통|LIUTONG		1465	1466
+CN	劉通	德勝|德胜|덕승|DESHENG	1465	1466
+CN	朱宸濠|주신호|ZHUCHENHAO		1519	1519
+CN	朱宸濠	順德|顺德|순덕|SHUNDE	1519	1519
+CN	樊紳|樊绅|번신|FANSHEN		1525	1525
+CN	樊紳	大中天武|대중천무|DAZHONGTIANWU	1525	1525
+CN	田斌|전빈|TIANBIN		1546	1546
+CN	田斌	天淵|天渊|천연|TIANYUAN	1546	1546
+CN	蔡伯貫|蔡伯贯|채백관|CAIBOGUAN		1565	1566
+CN	蔡伯貫	大寶|大宝|대보|DABAO	1565	1566
+CN	僧省悟|승성오|SENGSHENGWU		1582	1582
+CN	僧省悟	弘閏|弘闰|홍윤|HONGRUN	1582	1582
+CN	李新|이신|LIXIN		1619	1619
+CN	李新	弘武|홍무|HONGWU	1619	1619
+CN	李文|이문|LIWEN		1619	1619
+CN	李文	天真混|천진혼|TIANZHENHUN	1619	1619
+CN	奢崇明|사숭명|SHECHONGMING		1621	1629
+CN	奢崇明	瑞應|瑞应|서응|RUIYING	1621	1629
+CN	劉應選|刘应选|유응선|LIUYINGXUAN		1621	1621
+CN	劉應選	中元|중원|ZHONGYUAN	1621	1621
+CN	徐鴻儒|徐鸿儒|서홍유|XUHONGRU		1622	1622
+CN	徐鴻儒	大成興勝|大成兴胜|대성흥승|DACHENGXINGSHENG	1622	1622
+CN	鄭振明|郑振明|정진명|ZHENGZHENMING		1622	1622
+CN	鄭振明	一統|一统|일통|YITONG	1622	1622
+CN	万俟德|만사덕|WANQIDE		1622	1622
+CN	万俟德	玄靜|玄静|현정|XUANJING	1622	1622
+CN	張惟元|张惟元|장유원|ZHANGWEIYUAN		1628	1628
+CN	張惟元	永興|永兴|영흥|YONGXING	1628	1628
+CN	李盛明|이성명|LISHENGMING		1629	1629
+CN	李盛明	靈寶|灵宝|영보|LINGBAO	1629	1629
+CN	高迎祥|고영상|GAOYINGXIANG		1635	1636
+CN	高迎祥	興武|兴武|흥무|XINGWU	1635	1636
+CN	張普薇|张普薇|장보미|ZHANGPUWEI		1637	1637
+CN	張普薇	天運|天运|천운|TIANYUN	1637	1637
+CN	張獻忠|张献忠|장헌충|ZHANGXIANZHONG		1642	1646
+CN	張獻忠	天令|천령|TIANLING	1642	1642
+CN	張獻忠	大順|大顺|대순|DASHUN	1644	1646
+CN	李自成|이자성|LIZICHENG		1644	1645
+CN	李自成	永昌|영창|YONGCHANG	1644	1645
+CN	南明|남명|NANMING		1645	1661
+CN	南明	弘光|홍광|HONGGUANG	1645	1645
+CN	南明	隆武|융무|LONGWU	1645	1646
+CN	南明	永曆|永历|영력|YONGLI	1647	1661
+CN	劉公顯|刘公显|유공현|LIUGONGXIAN		1645	1645
+CN	劉公顯	大昇|대승|DASHENG	1645	1645
+CN	朱亨嘉|주형가|ZHUHENGJIA		1645	1645
+CN	朱亨嘉	興業|兴业|흥업|XINGYE	1645	1645
+CN	朱聿𨮁		1647	1647
+CN	朱聿𨮁	紹武|绍武|소무|SHAOWU	1647	1647
+CN	朱常清|주상청|ZHUCHANGQING		1648	1648
+CN	朱常清	東武|东武|동무|DONGWU	1648	1648
+CN	秦尚行|QINSHANGXING		1644	1644
+CN	秦尚行	重興|重兴|중흥|CHONGXING	1644	1644
+CN	劉守分|刘守分|유수분|LIUSHOUFEN		1644	1644
+CN	劉守分	天定|천정|TIANDING	1644	1644
+CN	胡守龍|胡守龙|호수룡|HUSHOULONG		1645	1645
+CN	胡守龍	清光|청광|QINGGUANG	1645	1645
+CN	蔣爾恂|蒋尔恂|장이순|JIANGERXUN		1647	1647
+CN	蔣爾恂	中興|中兴|중흥|ZHONGXING	1647	1647
+CN	朱鴻基|朱鸿基|주홍기|ZHUHONGJI		1648	1648
+CN	朱鴻基	天正|천정|TIANZHENG	1648	1648
+CN	張氏|张氏|장씨|ZHANGSHI		1656	1656
+CN	張氏	聖母|圣母|성모|SHENGMU	1656	1656
+CN	蕭惟堂|萧惟堂|소유당|XIAOWEITANG		1661	1661
+CN	蕭惟堂	天順|天顺|천순|TIANSHUN	1661	1661
+CN	王耀祖|왕요조|WANGYAOZU		1665	1665
+CN	王耀祖	大慶|大庆|대경|DAQING	1665	1665
+CN	楊起隆|杨起隆|양기륭|YANGQILONG		1673	1673
+CN	楊起隆	廣德|广德|광덕|GUANGDE	1673	1673
+CN	吳三桂|吴三桂|오삼계|WUSANGUI		1678	1678
+CN	吳三桂	昭武|소무|ZHAOWU	1678	1678
+CN	吳世璠|吴世璠|WUSHIFAN		1679	1681
+CN	吳世璠	洪化|홍화|HONGHUA	1679	1681
+CN	魏枝葉|魏枝叶|위지섭|WEIZHIYE		1704	1706
+CN	魏枝葉	文興|文兴|문흥|WENXING	1704	1706
+CN	錢寶通|钱宝通|전보통|QIANBAOTONG		1708	1708
+CN	錢寶通	永興|永兴|영흥|YONGXING	1708	1708
+CN	張念一|张念一|장념일|ZHANGNIANYI		1708	1708
+CN	張念一	天德|천덕|TIANDE	1708	1708
+CN	朱一貴|朱一贵|주일귀|ZHUYIGUI		1721	1721
+CN	朱一貴	永和|영화|YONGHE	1721	1721
+CN	嚴金龍|严金龙|엄김룡|YANJINLONG		1771	1771
+CN	嚴金龍	天運|天运|천운|TIANYUN	1771	1771
+CN	林爽文|임상문|LINSHUANGWEN		1786	1788
+CN	林爽文	天運|天运|천운|TIANYUN	1786	1786
+CN	林爽文	順天|顺天|순천|SHUNTIAN	1787	1788
+CN	陳周全|陈周全|진주전|CHENZHOUQUAN		1795	1795
+CN	陳周全	天運|天运|천운|TIANYUN	1795	1795
+CN	王聰兒|王聪儿|왕총아|WANGCONGER		1796	1798
+CN	王聰兒	萬利|万利|만리|WANLI	1796	1798
+CN	王囊仙|왕낭선|WANGNANGXIAN		1797	1797
+CN	王囊仙	仙大|선대|XIANDA	1797	1797
+CN	韋朝元|韦朝元|위조원|WEICHAOYUAN		1797	1797
+CN	韋朝元	天順|天顺|천순|TIANSHUN	1797	1797
+CN	黎樹|黎树|여수|LISHU		1797	1797
+CN	黎樹	萬利|万利|만리|WANLI	1797	1797
+CN	王大叔|왕대숙|WANGDASHU		1797	1797
+CN	王大叔	大慶|大庆|대경|DAQING	1797	1797
+CN	蔡牽|蔡牵|채견|CAIQIAN		1805	1809
+CN	蔡牽	光明|광명|GUANGMING	1805	1809
+CN	陳紀傳|陈纪传|진기전|CHENJICHUAN		1811	1811
+CN	陳紀傳	天運|天运|천운|TIANYUN	1811	1811
+CN	李文成|이문성|LIWENCHENG		1813	1813
+CN	李文成	順天|顺天|순천|SHUNTIAN	1813	1813
+CN	朱毛俚|주모리|ZHUMAOLI		1814	1814
+CN	朱毛俚	晏朝|안조|YANCHAO	1814	1814
+CN	馬進忠|马进忠|마진충|MAJINZHONG		1823	1823
+CN	馬進忠	天心順|天心顺|천심순|TIANXINSHUN	1823	1823
+CN	趙金龍|赵金龙|조김룡|ZHAOJINLONG		1832	1832
+CN	趙金龍	金龍|金龙|김룡|JINLONG	1832	1832
+CN	黃城|黄城|황성|HUANGCHENG		1832	1832
+CN	黃城	大明主|대명주|DAMINGZHU	1832	1832
+CN	藍正樽|蓝正樽|남정준|LANZHENGZUN		1836	1836
+CN	藍正樽	剛健|刚健|강건|GANGJIAN	1836	1836
+CN	彭運洪|彭运洪|팽운홍|PENGYUNHONG		1852	1852
+CN	彭運洪	洪順|洪顺|홍순|HONGSHUN	1852	1852
+CN	黃德美|黄德美|황덕미|HUANGDEMEI		1853	1853
+CN	黃德美	天德|천덕|TIANDE	1853	1853
+CN	林恭|임공|LINGONG		1853	1853
+CN	林恭	天德|천덕|TIANDE	1853	1853
+CN	劉麗川|刘丽川|유려천|LIULICHUAN		1853	1853
+CN	劉麗川	天運|天运|천운|TIANYUN	1853	1853
+CN	林萬青|林万青|임만청|LINWANQING		1853	1853
+CN	林萬青	天德|천덕|TIANDE	1853	1853
+CN	陳開|陈开|진개|CHENKAI		1854	1864
+CN	陳開	嗣統|嗣统|사통|SITONG	1854	1854
+CN	陳開	洪德|홍덕|HONGDE	1855	1864
+CN	鄺經全至|邝经全至|광경전지|KUANGJINGQUANZHI		1854	1854
+CN	鄺經全至	天運|天运|천운|TIANYUN	1854	1854
+CN	趙邦璧|赵邦璧|조방벽|ZHAOBANGBI		1855	1856
+CN	趙邦璧	新民|신민|XINMIN	1855	1856
+CN	朱明月|주명월|ZHUMINGYUE		1864	1868
+CN	朱明月	嗣統|嗣统|사통|SITONG	1864	1868
+CN	李永和|이영화|LIYONGHE		1860	1865
+CN	李永和	順天|顺天|순천|SHUNTIAN	1860	1865
+CN	宋繼鵬|宋继鹏|송계붕|SONGJIPENG		1860	1863
+CN	宋繼鵬	天縱|天纵|천종|TIANZONG	1860	1863
+CN	黃正倫|黄正伦|황정륜|HUANGZHENGLUN		1861	1861
+CN	黃正倫	天明|천명|TIANMING	1861	1861
+CN	王守清|왕수청|WANGSHOUQING		1862	1862
+CN	王守清	喜春|희춘|XICHUN	1862	1862
+CN	湯教合|汤教合|탕교합|TANGJIAOHE		1862	1862
+CN	湯教合	天運|天运|천운|TIANYUN	1862	1862
+CN	穆生華|穆生华|목생화|MUSHENGHUA		1863	1863
+CN	穆生華	成正|성정|CHENGZHENG	1863	1863
+CN	吳才標|吴才标|오재표|WUCAIBIAO		1877	1878
+CN	吳才標	鎮華|镇华|ZHENHUA	1877	1878
+CN	李白眉毛|이백미모|LIBAIMEIMAO		1899	1899
+CN	李白眉毛	大成雷音|대성뢰음|DACHENGLEIYIN	1899	1899
+CN	黃賤九|黄贱九|황천구|HUANGJIANJIU		1904	1904
+CN	黃賤九	洪英|홍영|HONGYING	1904	1904
+CN	龔春臺|龚春台|공춘대|GONGCHUNTAI		1906	1906
+CN	龔春臺	漢德|汉德|한덕|HANDE	1906	1906
+CN	哲布尊丹巴八世|철포존단파팔세|ZHEBUZUNDANBABASHI		1911	1924
+CN	哲布尊丹巴八世	共戴|공대|GONGDAI	1911	1924
+CN	袁世凱|袁世凯|원세개|YUANSHIKAI		1916	1916
+CN	袁世凱	洪憲|洪宪|홍헌|HONGXIAN	1916	1916
+CN	溥儀|溥仪|부의|PUYI		1917	1945
+CN	溥儀	宣統|宣统|선통|XUANTONG	1917	1917
+CN	溥儀	大同|대동|DATONG	1932	1934
+CN	溥儀	康德|강덕|KANGDE	1934	1945
+CN	聶真娃|聂真娃|섭진와|NIEZHENWA		1921	1921
+CN	聶真娃	和興|和兴|화흥|HEXING	1921	1921
+CN	袁書生|袁书生|원서생|YUANSHUSHENG		1921	1921
+CN	袁書生	天齊|天齐|천제|TIANQI	1921	1921
+CN	韓欲明|韩欲明|한욕명|HANYUMING		1926	1928
+CN	韓欲明	天佑|천우|TIANYOU	1926	1928
+CN	馬士偉|马士伟|마사위|MASHIWEI		1929	1929
+CN	馬士偉	熙順|熙顺|희순|XISHUN	1929	1929
+CN	薛幹臣|薛干臣|설간신|XUEGANCHEN		1929	1929
+CN	薛幹臣	大同|대동|DATONG	1929	1929

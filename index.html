@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="족보읽기 Reading Jokbo">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f5f5f2">
+<title>족보읽기 Reading Jokbo</title>
+<!-- The phone app's page: CJK-Year-Calculator, Hanja→Hangul, Hangul→Roman and Korean Chess, as on the Java
+     app's page (src/main/resources/web/index.html), but answered by the JavaScript in src/ - no server needed.
+     The same page is the iPhone app, the Android app and the web version (GitHub Pages). -->
+<style>
+  :root {
+    --bg: #f5f5f2; --surface: #ffffff; --text: #1d1d1f; --muted: #6b6b70;
+    --border: #d9d9d4; --accent: #8a3b12; --accent-text: #ffffff;
+    --ok: #2e6b30; --warn: #9a5b00; --code-bg: #f0efe9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161615; --surface: #222221; --text: #ececea; --muted: #a0a09b;
+      --border: #3a3a37; --accent: #e08a55; --accent-text: #1a1a1a;
+      --ok: #7fc282; --warn: #e3b061; --code-bg: #2b2b29;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); }
+  /* anything scrolled into view (a focused field) stops above the menu bar, not behind it */
+  html { scroll-padding: env(safe-area-inset-top) 0 calc(var(--nav-h, 72px) + 8px); }
+  body {
+    font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "PingFang TC", sans-serif;
+    padding: env(safe-area-inset-top) 0 calc(var(--nav-h, 72px) + 8px);
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 8px 16px; }
+  section[hidden] { display: none; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin: 12px 0; }
+  h2 { font-size: 17px; margin: 0 0 8px; }
+  label { display: block; font-size: 14px; color: var(--muted); margin: 10px 0 4px; }
+  input[type=text], textarea, select {
+    width: 100%; font: inherit; font-size: 17px; color: var(--text); background: var(--bg);
+    border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px;
+  }
+  textarea { min-height: 96px; resize: vertical; }
+  .card > label:first-child { margin-top: 0; }
+  /* Safari draws its own list (select) shorter than the other fields and ignores a height: draw it like the
+     fields instead, the same height (easy to tap), with an arrow of our own */
+  select {
+    -webkit-appearance: none; appearance: none; min-height: 46px; padding-right: 36px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%236b6b70' stroke-width='2'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 14px center;
+  }
+  /* hint text (examples inside empty fields) kept faint so it isn't mistaken for typed text */
+  input::placeholder, textarea::placeholder { color: var(--muted); opacity: .5; }
+  /* the iPhone's list boxes (listBox in listbox.js); Android uses its own picker for the <datalist> */
+  .combo { position: relative; }
+  .combo input { padding-right: 44px; }
+  .combo-arrow { position: absolute; top: 0; right: 0; bottom: 0; width: 44px; border: 0; background: none;
+    color: var(--muted); font-size: 18px; }
+  .combo-list { position: absolute; z-index: 10; left: 0; right: 0; top: calc(100% + 2px); margin: 0; padding: 4px 0;
+    list-style: none; max-height: min(320px, 45vh); overflow-y: auto; -webkit-overflow-scrolling: touch;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .18); }
+  .combo-list li { padding: 11px 12px; display: flex; gap: 10px; align-items: baseline; }
+  .combo-list li small { color: var(--muted); font-size: 13px; }
+  .combo-list li.active { background: var(--code-bg); }
+  /* Sixty Year Cycle filled in from the other fields, not by the user */
+  input.auto { color: var(--muted); font-style: italic; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-top: 10px; }
+  .row label { display: inline-flex; gap: 8px; align-items: center; margin: 0; color: var(--text); font-size: 15px; min-height: 44px; }
+  .row.divided { border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+  .row.stacked { flex-direction: column; align-items: flex-start; gap: 0; }
+  /* option rows and their boxes big enough to tap (about 44 px, as Apple recommends) */
+  input[type=radio], input[type=checkbox] { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); flex: none; }
+  button.primary {
+    margin-top: 14px; width: 100%; font: inherit; font-weight: 600; font-size: 17px;
+    background: var(--accent); color: var(--accent-text); border: 0; border-radius: 10px; padding: 12px;
+  }
+  button.primary:disabled { opacity: .6; }
+  /* The writing pad: draw a Hanja, tap one of the likeliest below it to add it to the text */
+  .pad-button { margin-top: 10px; font: inherit; font-size: 15px; min-height: 40px; padding: 6px 12px; cursor: pointer;
+    background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; }
+  .pad[hidden] { display: none; }
+  #pad-canvas { display: block; margin-top: 8px; width: 100%; max-width: 300px; aspect-ratio: 1; touch-action: none;
+    background: var(--bg); border: 1px solid var(--border); border-radius: 8px; cursor: crosshair; }
+  .pad-tools { display: flex; gap: 8px; max-width: 300px; }
+  .pad-tools .pad-button { flex: 1; margin-top: 6px; }
+  .picks { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .picks button { display: flex; flex-direction: column; align-items: center; min-width: 52px; min-height: 52px; padding: 4px 6px;
+    font: inherit; cursor: pointer; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 8px; }
+  .picks .hanja { font-size: 26px; line-height: 1.2; }
+  .picks .reading { font-size: 12px; color: var(--muted); }
+  .output { white-space: pre-wrap; font-size: 20px; margin: 4px 0; word-break: break-word; }
+  .output.small { font-size: 17px; color: var(--muted); }
+  .note { color: var(--muted); font-size: 14px; }
+  .warn { color: var(--warn); }
+  .error { color: #c0392b; }
+  @media (prefers-color-scheme: dark) { .error { color: #ff7b6b; } }
+  a { color: var(--accent); word-break: break-all; }
+  #loading { text-align: center; color: var(--muted); }
+  /* CJK-Year-Calculator: fields on the left, buttons down the right, as in the original dialog */
+  .oy-dialog { display: flex; gap: 16px; align-items: flex-start; }
+  .oy-fields { flex: 1 1 auto; min-width: 0; }
+  .oy-fields label:first-child { margin-top: 0; }
+  .oy-buttons { flex: 0 0 140px; display: flex; flex-direction: column; gap: 10px; padding-top: 24px; }
+  .oy-btn { font: inherit; font-size: 15px; padding: 10px 8px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--bg); color: var(--text); cursor: pointer; }
+  .oy-btn.oy-main { background: var(--accent); color: var(--accent-text); border-color: var(--accent); font-weight: 600; }
+  .oy-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (max-width: 520px) {
+    .oy-dialog { flex-direction: column; align-items: stretch; }
+    .oy-buttons { flex: none; width: 100%; display: grid; grid-template-columns: 1fr 1fr; padding-top: 0; }
+    .oy-btn { min-height: 44px; }
+  }
+  /* Janggi: the game (jangki.html, as in the Java app) gets the whole screen between the top edge and the menu */
+  #tab-janggi iframe {
+    position: fixed; left: 0; right: 0; width: 100%; border: 0;
+    top: env(safe-area-inset-top);
+    /* an iframe won't stretch between top and bottom, so size it explicitly */
+    height: calc(100vh - var(--nav-h, 72px) - env(safe-area-inset-top));
+    height: calc(100dvh - var(--nav-h, 72px) - env(safe-area-inset-top));
+    background: #16213e;
+  }
+  .about p { margin: 6px 0; }
+  .about ul { margin: 6px 0; padding-left: 20px; font-size: 15px; }
+  .about li { margin: 6px 0; }
+  #oy-messages p { margin: 10px 0 0; }
+  #oy-result { min-height: 120px; }
+  nav {
+    position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: center;
+    background: var(--surface); border-top: 1px solid var(--border);
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+  }
+  nav .tabs { display: flex; width: 100%; max-width: 760px; }
+  nav button {
+    flex: 1 1 0; background: none;   /* the rest shared out; never narrower than its longest word (Calculator) */
+    border: 0; font: inherit; font-size: 13px; line-height: 1.25; color: var(--muted);
+    padding: 6px 3px; min-height: 44px; border-radius: 8px; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; text-align: center;
+    word-break: keep-all;   /* Korean too breaks only at a space or a <wbr> (동양연도 / 계산기), not between any two syllables */
+  }
+  @media (max-width: 400px) { nav { padding-left: 4px; padding-right: 4px; } nav button { font-size: 12px; padding: 6px 2px; } }
+  nav button[aria-selected=true] { color: var(--accent); font-weight: 600; }
+  /* the app's language (i18n.js): the one in use, short (EN ▾); the list lies unseen over it, so a tap opens the
+     device's own list of the languages by their full names. 16px: an iPhone zooms in on a smaller list */
+  .ui-lang-pick { position: relative; flex: 0 0 auto; display: flex; align-items: center; gap: 2px; margin: 0 0 0 2px;
+    padding: 0 4px; min-height: 44px; font-size: 13px; color: var(--muted); cursor: pointer; }
+  .ui-lang-now { padding: 2px 6px; border-radius: 6px; background: var(--accent); color: var(--accent-text); font-weight: 600; }
+  .ui-lang-pick select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 16px; cursor: pointer; min-height: 0;
+    padding: 0; border: 0; }
+  .ui-lang-pick:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+  nav button:focus-visible, button.primary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main>
+  <p id="loading" class="card" data-i18n="loading">Loading…</p>
+
+  <!-- 1. Hanja -> Hangul -->
+  <section id="tab-convert" hidden>
+    <div class="card">
+      <label for="convert-text" data-i18n="convertText">Hanja (one name per line in name mode)</label>
+      <textarea id="convert-text" placeholder="李舜臣&#10;金庾信"></textarea>
+      <button type="button" class="pad-button" id="pad-toggle" data-i18n="padOpen">✍ Write a Hanja by hand</button>
+      <div class="pad" id="pad" hidden>
+        <canvas id="pad-canvas"></canvas>
+        <div class="pad-tools">
+          <button type="button" class="pad-button" id="pad-undo" data-i18n="padUndo">↩ Undo stroke</button>
+          <button type="button" class="pad-button" id="pad-clear" data-i18n="padClear">✖ Clear</button>
+        </div>
+        <div class="picks" id="pad-picks"></div>
+        <p class="note" data-i18n="padNote">Write one Hanja in the box, then tap it below to add it to the text.</p>
+      </div>
+      <div class="row divided">
+        <label><input type="radio" name="convert-mode" value="name" checked> <span data-i18n="modeName">Names</span></label>
+        <label><input type="radio" name="convert-mode" value="text"> <span data-i18n="modeText">Running text</span></label>
+      </div>
+      <div class="row stacked divided">
+        <label><input type="checkbox" id="convert-roman"> <span data-i18n="alsoRoman">Also romanize</span></label>
+        <label><input type="checkbox" id="convert-force"> <span data-i18n="autoResolve">Auto-resolve ambiguous</span></label>
+      </div>
+      <button class="primary" id="convert-go" data-i18n="convert">Convert</button>
+    </div>
+    <div class="card" id="convert-result" hidden>
+      <h2 data-i18n="hangul">Hangul</h2>
+      <div class="output" id="convert-hangul"></div>
+      <div class="output small" id="convert-roman-out"></div>
+      <div id="convert-amb"></div>
+    </div>
+  </section>
+
+  <!-- 2. Hangul -> Roman -->
+  <section id="tab-romanize" hidden>
+    <div class="card">
+      <label for="romanize-text" data-i18n="romanizeText">Hangul (one name per line in name mode)</label>
+      <textarea id="romanize-text" placeholder="이순신&#10;김유신"></textarea>
+      <div class="row">
+        <label><input type="radio" name="romanize-mode" value="name" checked> <span data-i18n="modeName">Names</span></label>
+        <label><input type="radio" name="romanize-mode" value="text"> <span data-i18n="modeText">Running text</span></label>
+      </div>
+      <button class="primary" id="romanize-go" data-i18n="romanize">Romanize</button>
+    </div>
+    <div class="card" id="romanize-result" hidden>
+      <h2 data-i18n="roman">Roman</h2>
+      <div class="output" id="romanize-out"></div>
+    </div>
+  </section>
+
+  <!-- 3. CJK-Year-Calculator (동양연도계산기): the original Windows dialog's fields and buttons, minus Close -->
+  <section id="tab-oriental" hidden>
+    <div class="card">
+      <div class="oy-dialog">
+        <div class="oy-fields">
+          <label for="oy-lang" data-i18n="region">Region</label>
+          <select id="oy-lang">
+            <option value="ko" data-i18n="regionKo">Korea (한글)</option>
+            <option value="zh-hant" data-i18n="regionZhHant">China – Traditional (繁體)</option>
+            <option value="zh-hans" data-i18n="regionZhHans">China – Simplified (简体)</option>
+            <option value="ja" data-i18n="regionJa">Japan (日本)</option>
+          </select>
+          <label for="oy-dynasty" data-i18n="dynasty">Dynasty Name</label>
+          <input type="text" id="oy-dynasty" list="oy-dynasty-list" value="조선" autocomplete="off" spellcheck="false">
+          <datalist id="oy-dynasty-list"></datalist>
+          <label for="oy-king" id="oy-king-label" data-i18n="king">Name of King / Era</label>
+          <input type="text" id="oy-king" list="oy-king-list" placeholder="예: 세조 / 世祖 / SEJO" autocomplete="off" spellcheck="false">
+          <datalist id="oy-king-list"></datalist>
+          <label for="oy-reign" data-i18n="reign">Year Reigned</label>
+          <input type="text" id="oy-reign" list="oy-reign-list" inputmode="numeric" placeholder="예: 3" autocomplete="off">
+          <datalist id="oy-reign-list"></datalist>
+          <label for="oy-cycle" data-i18n="cycle">Sixty Year Cycle</label>
+          <input type="text" id="oy-cycle" list="oy-cycle-list" placeholder="예: 을유 / 乙酉 / eulyu" autocomplete="off" spellcheck="false">
+          <datalist id="oy-cycle-list"></datalist>
+          <div id="oy-cycle-note" hidden></div>
+        </div>
+        <div class="oy-buttons">
+          <button type="button" class="oy-btn oy-main" id="oy-convert" data-i18n="convert">Convert</button>
+          <button type="button" class="oy-btn" id="oy-clear" data-i18n="clear">Clear</button>
+        </div>
+      </div>
+      <div id="oy-messages"></div>
+      <label for="oy-result" data-i18n="result">Result</label>
+      <textarea id="oy-result" readonly></textarea>
+    </div>
+  </section>
+
+  <!-- 4. Janggi (Korean Chess) - loaded on first open, kept running across tab switches -->
+  <section id="tab-janggi" hidden>
+    <iframe id="janggi-frame" title="장기 Korean Chess" allow="autoplay"></iframe>
+  </section>
+
+  <!-- 5. About: who made the app, privacy, and the sources of its data (some licenses, such as Wikipedia's
+       CC BY-SA, require this credit inside the app itself, not only in the project's documentation) -->
+  <section id="tab-about" class="about" hidden>
+    <div class="card">
+      <h2>족보읽기 Reading Jokbo</h2>
+      <p data-i18n="aboutIntro">Tools for reading Korean genealogies (족보): CJK-Year-Calculator, Hanja→Hangul and Hangul→Roman - and
+        Korean Chess (장기) for a break.</p>
+      <p class="note"><span data-i18n="aboutBy">By Chulkee Sung.</span> <span data-i18n="version">Version</span> 1.0.45.</p>
+    </div>
+    <div class="card">
+      <h2 data-i18n="privacy">Privacy</h2>
+      <p data-i18n="privacyText">The app collects, stores and sends no personal data. Everything you type stays on this phone; the app
+        works without a network, and has no ads, accounts or tracking.</p>
+    </div>
+    <div class="card">
+      <h2 data-i18n="sources">Sources</h2>
+      <ul>
+        <li><b data-i18n="srcHanjaB">Hanja → Hangul readings</b><span data-i18n="srcHanja1">, and the pinyin of Chinese era names: the Unicode</span>
+          <a href="https://www.unicode.org/charts/unihan.html" target="_blank" rel="noopener" data-i18n="srcUnihan">Unihan database</a>
+          <span data-i18n="srcHanja2">(kHangul, kMandarin). © Unicode, Inc., under the</span>
+          <a href="https://www.unicode.org/license.txt" target="_blank" rel="noopener">Unicode License</a><span data-i18n="srcHanja3">.</span></li>
+        <li><b data-i18n="srcRomanB">Hangul → Roman:</b> <span data-i18n="srcRoman1">국어의 로마자 표기법 (Revised Romanization), 문화관광부 고시 제2000-8호</span>
+          (<a href="https://www.korean.go.kr" target="_blank" rel="noopener">국립국어원</a>)<span data-i18n="srcRoman2">; surname spellings
+          (Kim, Lee, Park) by customary use.</span></li>
+        <li><b data-i18n="srcKingsB">Years of the 고려 and 조선 kings:</b> <span data-i18n="srcKings1">checked against 국사편찬위원회</span>
+          <a href="https://sillok.history.go.kr" target="_blank" rel="noopener">조선왕조실록</a><span data-i18n="srcKings2"> and </span><a href="https://db.history.go.kr/goryeo" target="_blank" rel="noopener">고려사</a><span data-i18n="srcKings3">.</span></li>
+        <li><b data-i18n="srcSungjeongB">崇禎紀元後 counting:</b>
+          <a href="https://dh.aks.ac.kr/sillokwiki/index.php/숭정기원(崇禎紀元)" target="_blank" rel="noopener">조선왕조실록사전</a>
+          (한국학중앙연구원)<span data-i18n="srcSungjeong1"> and </span><a href="https://wiki.suikawiki.org/n/숭정기원후" target="_blank" rel="noopener">SuikaWiki</a>.</li>
+        <li><span data-i18n="srcWiki1"><b>Kings, emperors and era names</b> of Korea, China and Japan: adapted from Wikipedia -</span>
+          <a href="https://ko.wikipedia.org/wiki/신라_국왕" target="_blank" rel="noopener">신라 국왕</a>,
+          <a href="https://ko.wikipedia.org/wiki/고구려_국왕" target="_blank" rel="noopener">고구려 국왕</a>,
+          <a href="https://ko.wikipedia.org/wiki/백제_국왕" target="_blank" rel="noopener">백제 국왕</a>,
+          <a href="https://ko.wikipedia.org/wiki/발해_국왕" target="_blank" rel="noopener">발해 국왕</a>,
+          <a href="https://ko.wikipedia.org/wiki/한국의_연호" target="_blank" rel="noopener">한국의 연호</a>,
+          <a href="https://zh.wikipedia.org/wiki/中国年号列表" target="_blank" rel="noopener">中国年号列表</a>,
+          <a href="https://ja.wikipedia.org/wiki/元号一覧_(日本)" target="_blank" rel="noopener">元号一覧 (日本)</a>,
+          <a href="https://ja.wikipedia.org/wiki/天皇の一覧" target="_blank" rel="noopener">天皇の一覧</a><span data-i18n="srcWiki2"> and </span><a href="https://en.wikipedia.org/wiki/Japanese_era_name" target="_blank" rel="noopener">Japanese era name</a>
+          <span data-i18n="srcWiki3">- by Wikipedia's contributors, under</span>
+          <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</li>
+        <li><b data-i18n="srcCalcB">The calculator:</b> <span data-i18n="srcCalc1">the original Windows genealogy_tool (2005-2007).</span></li>
+      </ul>
+      <p class="note"><span data-i18n="builtWith">Built with</span> <a href="https://capacitorjs.com" target="_blank" rel="noopener">Capacitor</a>
+        <span data-i18n="mitLicense">(MIT License).</span></p>
+    </div>
+  </section>
+</main>
+
+<nav>
+  <div class="tabs" role="tablist">
+    <button role="tab" data-tab="tab-convert" aria-selected="false" data-i18n="tabConvert">Hanja→<wbr>Hangul</button>
+    <button role="tab" data-tab="tab-romanize" aria-selected="false" data-i18n="tabRomanize">Hangul→<wbr>Roman</button>
+    <button role="tab" data-tab="tab-oriental" aria-selected="true" data-i18n="tabOriental">CJK-Year-Calculator</button>
+    <button role="tab" data-tab="tab-janggi" aria-selected="false" data-i18n="tabJanggi">Korean-<wbr>Chess</button>
+    <button role="tab" data-tab="tab-about" aria-selected="false" data-i18n="tabAbout">About</button>
+    <label class="ui-lang-pick"><span class="ui-lang-now">EN</span><span aria-hidden="true">▾</span><select></select></label>
+  </div>
+</nav>
+
+<script src="i18n.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
