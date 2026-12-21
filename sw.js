@@ -2,7 +2,7 @@
 // visits - and the app added to a phone's home screen - open without the network. `npm run build` fills in the
 // file list and a version made from the files' contents; a new version replaces the old copy on the next visit.
 // Only the web version uses it; the iPhone and Android apps carry their files already (see app.js).
-const VERSION = '189b36d2caf4';
+const VERSION = '96834dd9554b';
 const FILES = ["./","app.js","calculator.js","convert.js","data/calendar/chinese/eras.tsv","data/calendar/chinese/other-eras.tsv","data/calendar/japanese/emperors.tsv","data/calendar/japanese/eras.tsv","data/calendar/korean/early-kings.tsv","data/calendar/korean/eras.tsv","data/calendar/korean/kings.tsv","data/hanja/LICENSE-Arphic.txt","data/hanja/handwriting.tsv","data/hanja/hanja_hangul.tsv","data/hanja/surname_overrides.tsv","data/romanizer/surname_romanization.tsv","dom.js","engine.js","i18n.js","icon-192.png","icon-512.png","icon.png","index.html","jangki.html","listbox.js","manifest.webmanifest","romanize.js","src/calendar/calculator.js","src/calendar/reign-table.js","src/calendar/reign-year.js","src/calendar/reign.js","src/calendar/sixty-cycle.js","src/calendar/sources.js","src/hanja/converter.js","src/hanja/dictionary.js","src/hanja/dueum.js","src/hanja/handwriting.js","src/romanizer/romanize.js","src/text/java.js"];
 const CACHE = `reading-jokbo-${VERSION}`;
 

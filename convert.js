@@ -82,28 +82,32 @@ $('pad-undo').addEventListener('click', () => { pad.strokes.pop(); padDraw(); pa
 $('pad-clear').addEventListener('click', padClear);
 function padClear() { pad.strokes = []; padDraw(); padRecognize(); }
 // As HandwritingEndpoint: a page is at most two rows of the list, however many places a row holds on this screen;
-// when more would not fit, the last place is More, which shows the page after. A new stroke starts again at the first.
+// when more would not fit, the last place is More, which shows the page after. From the second page on, Back,
+// which shows the page before, comes just before More (or last, on the last page). A new stroke starts again at the first.
 function padPlaces() {
   return 2 * (getComputedStyle($('pad-picks')).gridTemplateColumns.split(' ').filter(Boolean).length || 6);
 }
-let padOffset = 0, padShown = 0;
-function padRecognize(offset = 0) {
-  const places = padPlaces(), likeliest = engine.recognizer.recognize(pad.strokes, offset + places + 1);
+let padOffset = 0, padShown = 0, padEarlier = [];
+function padRecognize(offset = 0, earlier = []) {
+  const places = offset ? padPlaces() - 1 : padPlaces(), likeliest = engine.recognizer.recognize(pad.strokes, offset + places + 1);
   const more = likeliest.length > offset + places;
   const candidates = likeliest.slice(offset, offset + (more ? places - 1 : places)).map(hanja => ({
     hanja, readings: [...new Set(engine.converter.dictionary.readings(hanja.codePointAt(0)).map(r => r.hangul))],
   }));
   padOffset = offset;
+  padEarlier = earlier;
   padShown = candidates.length;
   $('pad-picks').innerHTML = candidates.map(c =>
     `<button type="button" data-hanja="${esc(c.hanja)}"><span class="hanja">${esc(c.hanja)}</span>`
     + `<span class="reading">${esc(c.readings.join('/'))}</span></button>`).join('')
+    + (offset ? `<button type="button" class="back" data-i18n="padBack">${ui('padBack')}</button>` : '')
     + (more ? `<button type="button" class="more" data-i18n="padMore">${ui('padMore')}</button>` : '');
 }
 $('pad-picks').addEventListener('click', e => {
   const b = e.target.closest('button');
   if (!b) return;
-  if (b.classList.contains('more')) { padRecognize(padOffset + padShown); return; }
+  if (b.classList.contains('more')) { padRecognize(padOffset + padShown, [...padEarlier, padOffset]); return; }
+  if (b.classList.contains('back')) { padRecognize(padEarlier.at(-1), padEarlier.slice(0, -1)); return; }
   const text = $('convert-text'), at = text.selectionStart;
   text.value = text.value.slice(0, at) + b.dataset.hanja + text.value.slice(text.selectionEnd);
   text.selectionStart = text.selectionEnd = at + b.dataset.hanja.length;
